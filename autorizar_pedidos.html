@@ -431,18 +431,28 @@
                 return;
             }
 
+            // Agrupar elementos por solicitud
             pedidos.forEach(item => {
                 const idSolicitud = item.solicitud || item.pedido;
                 if (!agrupadosPorSolicitud[idSolicitud]) {
-                    agrupadosPorSolicitud[idSolicitud] = [];
+                    agrupadosPorSolicitud[idSolicitud] = {
+                        items: [],
+                        minRowNum: item.rowNum // Guardamos la fila inicial para ordenar por orden de ingreso cronológico
+                    };
                 }
-                agrupadosPorSolicitud[idSolicitud].push(item);
+                agrupadosPorSolicitud[idSolicitud].items.push(item);
             });
 
-            Object.keys(agrupadosPorSolicitud).forEach(idSol => {
+            // Ordenar las solicitudes de manera estricta por el número de fila original (orden de ingreso)
+            const solicitudesOrdenadas = Object.keys(agrupadosPorSolicitud).sort((a, b) => {
+                return agrupadosPorSolicitud[a].minRowNum - agrupadosPorSolicitud[b].minRowNum;
+            });
+
+            // Poblar el select con las solicitudes ya ordenadas
+            solicitudesOrdenadas.forEach(idSol => {
                 const opt = document.createElement('option');
                 opt.value = idSol;
-                opt.textContent = idSol;
+                opt.textContent = `Solicitud #${idSol}`;
                 select.appendChild(opt);
             });
 
@@ -468,19 +478,20 @@
                 return;
             }
 
-            const items = agrupadosPorSolicitud[solId];
+            const grupo = agrupadosPorSolicitud[solId];
+            const items = grupo.items;
             const primerItem = items[0];
             
             document.getElementById('usuarioTecnico').value = primerItem.usuario || '-';
-            // Se asigna la fecha real de la solicitud (Columna A)
+            
+            // Corrección de fecha: Asignamos textualmente la fecha devuelta por Apps Script sin alteraciones de zona horaria local
             document.getElementById('fechaConsulta').value = primerItem.fecha || '-';
             document.getElementById('badgeEstado').textContent = primerItem.estado || 'Pendiente';
 
-            // Validar si el tipo corresponde a "Pedido Desbloqueo" (Columna J)
+            // Validar si el tipo corresponde a "Pedido Desbloqueo"
             const tipoPedido = (primerItem.tipo || primerItem.tipoPedido || primerItem.tipo_solicitud || primerItem.tipo_actividad || '').trim();
 
             if (tipoPedido.toLowerCase().includes('desbloqueo')) {
-                // Capturar la serie y devolución de las columnas K y L (cubriendo variantes posibles del JSON)
                 valSerie.textContent = primerItem.serie || primerItem.serie_fo || primerItem.codigo_bobina || '-';
                 valDevolucion.textContent = primerItem.devolucion || primerItem.dev || '-';
                 if (boxDesbloqueo) boxDesbloqueo.style.display = 'block';
