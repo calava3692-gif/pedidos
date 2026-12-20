@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión UTP - No Realizado</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #f4f7f9;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --green: #16a34a;
+      --amber: #f59e0b;
+      --red: #dc2626;
+      --pink-code: #be185d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      padding: 16px 20px;
+      font-size: 13.5px;
+    }
+
+    /* HEADER */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .header-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-title i {
+      font-size: 24px;
+      color: var(--blue);
+    }
+
+    .header-title h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .header-title p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) { background: #f8fafc; }
+
+    .btn-outline-blue {
+      color: var(--blue);
+      border-color: var(--blue);
+    }
+    .btn-outline-blue:hover:not(:disabled) {
+      background: #eff6ff;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--blue-hover);
+    }
+
+    .btn-danger {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+
+    .btn-action-contactado {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+    .btn-action-contactado:hover:not(:disabled) { background: #15803d; }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(40%);
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .card-title i { color: var(--blue); }
+
+    /* TOP SPLIT (2 COLUMNS) */
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .top-grid { grid-template-columns: 1fr; }
+    }
+
+    /* SUPERIOR IZQUIERDA: DATOS DE LLAMADA */
+    .client-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px 12px;
+    }
+
+    .info-box.full {
+      grid-column: 1 / -1;
+    }
+
+    .info-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.4px;
+      margin-bottom: 3px;
+    }
+
+    .info-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: #0f172a;
+      word-break: break-word;
+    }
+
+    .info-value.code {
+      color: var(--pink-code);
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13.5px;
+    }
+
+    .phone-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mini-btn {
+      padding: 3px 8px;
+      font-size: 11.5px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--blue);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .mini-btn:hover { background: #eff6ff; }
+
+    /* SUPERIOR DERECHA: GESTIÓN DE ESTADO */
+    .control-group {
+      margin-bottom: 12px;
+    }
+
+    .control-group label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 5px;
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 13.5px;
+      color: var(--text-main);
+      background: #fff;
+      outline: none;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+    }
+
+    .state-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .helper-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* FILTROS */
+    .filters-bar {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 850px) {
+      .filters-bar { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* KPI CARDS */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 850px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .kpi-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+      border-radius: 8px;
+      padding: 12px 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    .kpi-card.blue  { border-left-color: var(--blue); }
+    .kpi-card.amber { border-left-color: var(--amber); }
+    .kpi-card.green { border-left-color: var(--green); }
+    .kpi-card.red   { border-left-color: var(--red); }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .kpi-card.blue  .kpi-value { color: var(--blue); }
+    .kpi-card.amber .kpi-value { color: var(--amber); }
+    .kpi-card.green .kpi-value { color: var(--green); }
+    .kpi-card.red   .kpi-value { color: var(--red); }
+
+    /* INFERIOR: GRÁFICO + TABLA */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.6fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .bottom-grid { grid-template-columns: 1fr; }
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 360px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      z-index: 1;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #f1f5f9;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    tbody tr:hover { background: #f8fafc; }
+    tbody tr.selected { background: #eff6ff; }
+
+    tbody td {
+      padding: 8px 10px;
+      vertical-align: middle;
+    }
+
+    .user-cell {
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .code-cell {
+      color: var(--pink-code);
+      font-family: "Courier New", Courier, monospace;
+      font-size: 12px;
+    }
+
+    /* BADGES */
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .badge-pendiente  { background: var(--amber); }
+    .badge-contactado { background: var(--blue); }
+    .badge-procesado  { background: var(--green); }
+
+    /* TOAST */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 999;
+    }
+    #toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <div class="header">
+    <div class="header-title">
+      <i class="bi bi-graph-up-arrow"></i>
+      <div>
+        <h1>Gestión de Clientes - UTP No Realizado</h1>
+        <p>Data sincronizada desde Google Sheets.</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-outline-blue" onclick="cargarDatos()">
+        <i class="bi bi-arrow-clockwise"></i> Refrescar
+      </button>
+      <button class="btn btn-danger" onclick="window.print()">
+        <i class="bi bi-file-earmark-pdf-fill"></i> Exportar PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 1 Y 2: SUPERIOR IZQUIERDA & SUPERIOR DERECHA -->
+  <div class="top-grid">
+
+    <!-- SUPERIOR IZQUIERDA: Datos para llamar al cliente -->
+    <div class="card">
+      <div class="card-title">
+        <i class="bi bi-telephone-outbound-fill"></i>
+        Datos para Llamar al Cliente
+      </div>
+      <div class="client-grid">
+        <div class="info-box">
+          <div class="info-label">Nombres</div>
+          <div class="info-value" id="detNombres">Selecciona un registro...</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Login</div>
+          <div class="info-value code" id="detLogin">-</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Número</div>
+          <div class="phone-row">
+            <span class="info-value" id="detNumero">-</span>
+            <div style="display:flex; gap:4px;">
+              <button class="mini-btn" onclick="copiarNumero()" title="Copiar número">
+                <i class="bi bi-clipboard"></i>
+              </button>
+              <a class="mini-btn" id="btnLlamar" href="#" title="Llamar">
+                <i class="bi bi-telephone-fill"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Usuario Asignado</div>
+          <div class="info-value" style="color:var(--blue);" id="detUsuario">-</div>
+        </div>
+        <div class="info-box full">
+          <div class="info-label">Motivo</div>
+          <div class="info-value" id="detMotivo">-</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUPERIOR DERECHA: Gestión de clientes pendientes -->
+    <div class="card">
+      <div class="card-title">
+        <i class="bi bi-sliders"></i>
+        Gestión de Estado del Cliente
+      </div>
+      <div class="control-group">
+        <label for="selectEstado">Cambiar Estado:</label>
+        <select id="selectEstado" onchange="evaluarBotonContactado()">
+          <option value="Pendiente">Pendiente</option>
+          <option value="Contactado">Contactado</option>
+          <option value="Procesado">Procesado</option>
+        </select>
+      </div>
+
+      <div class="state-actions">
+        <button class="btn btn-primary" id="btnGuardarEstado" onclick="guardarCambioEstado()" disabled>
+          <i class="bi bi-save"></i> Guardar Estado
+        </button>
+
+        <!-- BOTÓN QUE SE ACTIVA ÚNICAMENTE EN ESTADO "Contactado" -->
+        <button class="btn btn-action-contactado" id="btnSoloContactado" onclick="accionContactado()" disabled>
+          <i class="bi bi-check2-circle"></i> Procesar Contacto
+        </button>
+      </div>
+
+      <div class="helper-note" id="helperNota">
+        <i class="bi bi-info-circle"></i>
+        El botón <strong>Procesar Contacto</strong> se activa únicamente cuando el estado es <strong>Contactado</strong>.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SECCIÓN 3: INFERIOR (FILTROS, KPIs, GRÁFICO Y TABLA) -->
+  <div class="card" style="margin-bottom:14px;">
+    <div class="filters-bar">
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:#475569;display:block;margin-bottom:4px;">Buscar (Nombre / Login / Número):</label>
+        <input type="text" id="filtroTexto" placeholder="Ej. Juan Pérez, jdoe, 099..." oninput="aplicarFiltros()">
+      </div>
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:#475569;display:block;margin-bottom:4px;">Usuario / Técnico:</label>
+        <select id="filtroUsuario" onchange="aplicarFiltros()">
+          <option value="">-- Todos los Usuarios --</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:#475569;display:block;margin-bottom:4px;">Estado:</label>
+        <select id="filtroEstado" onchange="aplicarFiltros()">
+          <option value="">-- Todos los Estados --</option>
+          <option value="Pendiente">Pendiente</option>
+          <option value="Contactado">Contactado</option>
+          <option value="Procesado">Procesado</option>
+        </select>
+      </div>
+      <button class="btn" onclick="limpiarFiltros()">
+        <i class="bi bi-funnel"></i> Limpiar Filtros
+      </button>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi-card blue">
+      <div class="kpi-label">Total Registros</div>
+      <div class="kpi-value" id="kpiTotal">0</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-label">Pendientes</div>
+      <div class="kpi-value" id="kpiPendiente">0</div>
+    </div>
+    <div class="kpi-card blue">
+      <div class="kpi-label">Contactados</div>
+      <div class="kpi-value" id="kpiContactado">0</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Procesados</div>
+      <div class="kpi-value" id="kpiProcesado">0</div>
+    </div>
+  </div>
+
+  <!-- GRÁFICO Y TABLA -->
+  <div class="bottom-grid">
+    <div class="card">
+      <div class="card-title">
+        <i class="bi bi-bar-chart-fill"></i>
+        Registros por Usuario
+      </div>
+      <div style="position:relative; height:290px;">
+        <canvas id="chartUsuarios"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <i class="bi bi-table"></i>
+        Registro Detallado de Clientes
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Usuario</th>
+              <th>Nombres</th>
+              <th>Login</th>
+              <th>Número</th>
+              <th>Motivo</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tablaBody">
+            <tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:20px;">Cargando registros...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    let allRows = [];
+    let filteredRows = [];
+    let selectedRow = null;
+    let chartInstance = null;
+
+    // Carga inicial
+    window.addEventListener('DOMContentLoaded', cargarDatos);
+
+    function cargarDatos() {
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(res => {
+            allRows = res.rows || [];
+            inicializarDashboard();
+            mostrarToast('Datos sincronizados correctamente');
+          })
+          .withFailureHandler(err => {
+            mostrarToast('Error al cargar: ' + err.message);
+          })
+          .obtenerDatos();
+      } else {
+        // Datos de demostración si se abre el HTML fuera de Google Apps Script
+        allRows = [
+          { rowNumber: 2, usuario: 'bmunoz', nombres: 'Carlos Mendoza', login: 'cmendoza_01', numero: '0991234567', motivo: 'No contesta llamada previa', estado: 'Pendiente' },
+          { rowNumber: 3, usuario: 'oaramirez', nombres: 'María Fernanda López', login: 'mlopez_utp', numero: '0987654321', motivo: 'Solicitó reagendar visita', estado: 'Contactado' },
+          { rowNumber: 4, usuario: 'bmunoz', nombres: 'Jorge Villacís', login: 'jvillacis', numero: '0994445566', motivo: 'Instalación reprogramada', estado: 'Procesado' },
+          { rowNumber: 5, usuario: 'jperez', nombres: 'Ana Belén Torres', login: 'atorres_22', numero: '0971112233', motivo: 'Domicilio cerrado', estado: 'Pendiente' }
+        ];
+        inicializarDashboard();
+      }
+    }
+
+    function inicializarDashboard() {
+      // Poblar filtro de usuarios
+      const selUser = document.getElementById('filtroUsuario');
+      const usuarios = [...new Set(allRows.map(r => r.usuario).filter(Boolean))].sort();
+      selUser.innerHTML = '<option value="">-- Todos los Usuarios --</option>' +
+        usuarios.map(u => `<option value="${u}">${u}</option>`).join('');
+
+      aplicarFiltros();
+    }
+
+    function aplicarFiltros() {
+      const txt = document.getElementById('filtroTexto').value.trim().toLowerCase();
+      const usr = document.getElementById('filtroUsuario').value;
+      const est = document.getElementById('filtroEstado').value;
+
+      filteredRows = allRows.filter(r => {
+        const matchTxt = !txt ||
+          (r.nombres || '').toLowerCase().includes(txt) ||
+          (r.login || '').toLowerCase().includes(txt) ||
+          (r.numero || '').toLowerCase().includes(txt) ||
+          (r.motivo || '').toLowerCase().includes(txt);
+        const matchUsr = !usr || r.usuario === usr;
+        const matchEst = !est || normalizeEstado(r.estado) === est;
+        return matchTxt && matchUsr && matchEst;
+      });
+
+      renderKPIs();
+      renderTabla();
+      renderGrafico();
+    }
+
+    function limpiarFiltros() {
+      document.getElementById('filtroTexto').value = '';
+      document.getElementById('filtroUsuario').value = '';
+      document.getElementById('filtroEstado').value = '';
+      aplicarFiltros();
+    }
+
+    function normalizeEstado(e) {
+      const v = (e || 'Pendiente').toLowerCase();
+      if (v.includes('contact')) return 'Contactado';
+      if (v.includes('proces')) return 'Procesado';
+      return 'Pendiente';
+    }
+
+    function renderKPIs() {
+      const total = filteredRows.length;
+      const pend = filteredRows.filter(r => normalizeEstado(r.estado) === 'Pendiente').length;
+      const cont = filteredRows.filter(r => normalizeEstado(r.estado) === 'Contactado').length;
+      const proc = filteredRows.filter(r => normalizeEstado(r.estado) === 'Procesado').length;
+
+      document.getElementById('kpiTotal').textContent = total;
+      document.getElementById('kpiPendiente').textContent = pend;
+      document.getElementById('kpiContactado').textContent = cont;
+      document.getElementById('kpiProcesado').textContent = proc;
+    }
+
+    function renderTabla() {
+      const tbody = document.getElementById('tablaBody');
+      if (filteredRows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:20px;">No se encontraron registros.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filteredRows.map(r => {
+        const est = normalizeEstado(r.estado);
+        const badgeCls = est === 'Procesado' ? 'badge-procesado' :
+                         est === 'Contactado' ? 'badge-contactado' : 'badge-pendiente';
+        const isSel = selectedRow && selectedRow.rowNumber === r.rowNumber ? 'selected' : '';
+        return `
+          <tr class="${isSel}" onclick="seleccionarRegistro(${r.rowNumber})">
+            <td class="user-cell">${escapeHtml(r.usuario)}</td>
+            <td>${escapeHtml(r.nombres)}</td>
+            <td class="code-cell">${escapeHtml(r.login)}</td>
+            <td>${escapeHtml(r.numero)}</td>
+            <td>${escapeHtml(r.motivo)}</td>
+            <td><span class="badge ${badgeCls}">${est}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function seleccionarRegistro(rowNumber) {
+      const row = allRows.find(r => r.rowNumber === rowNumber);
+      if (!row) return;
+      selectedRow = row;
+
+      document.getElementById('detNombres').textContent = row.nombres || '-';
+      document.getElementById('detLogin').textContent = row.login || '-';
+      document.getElementById('detNumero').textContent = row.numero || '-';
+      document.getElementById('detUsuario').textContent = row.usuario || '-';
+      document.getElementById('detMotivo').textContent = row.motivo || '-';
+      document.getElementById('btnLlamar').href = row.numero ? `tel:${row.numero}` : '#';
+
+      document.getElementById('selectEstado').value = normalizeEstado(row.estado);
+      document.getElementById('btnGuardarEstado').disabled = false;
+
+      evaluarBotonContactado();
+      renderTabla();
+    }
+
+    function evaluarBotonContactado() {
+      const estadoActual = document.getElementById('selectEstado').value;
+      const btn = document.getElementById('btnSoloContactado');
+      // Se activa ÚNICAMENTE cuando hay un registro seleccionado y está en estado "Contactado"
+      btn.disabled = !(selectedRow && estadoActual === 'Contactado');
+    }
+
+    function guardarCambioEstado(estadoForzado) {
+      if (!selectedRow) return;
+      const nuevoEstado = estadoForzado || document.getElementById('selectEstado').value;
+
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(() => {
+            selectedRow.estado = nuevoEstado;
+            document.getElementById('selectEstado').value = nuevoEstado;
+            evaluarBotonContactado();
+            aplicarFiltros();
+            mostrarToast(`Estado actualizado a: ${nuevoEstado}`);
+          })
+          .withFailureHandler(err => {
+            mostrarToast('Error al guardar: ' + err.message);
+          })
+          .actualizarEstado(selectedRow.rowNumber, nuevoEstado);
+      } else {
+        // Modo demo local
+        selectedRow.estado = nuevoEstado;
+        document.getElementById('selectEstado').value = nuevoEstado;
+        evaluarBotonContactado();
+        aplicarFiltros();
+        mostrarToast(`[Demo] Estado actualizado a: ${nuevoEstado}`);
+      }
+    }
+
+    function accionContactado() {
+      if (!selectedRow) return;
+      // Aquí puedes poner cualquier acción especial; por defecto pasa el cliente a "Procesado"
+      guardarCambioEstado('Procesado');
+    }
+
+    function copiarNumero() {
+      const num = document.getElementById('detNumero').textContent;
+      if (!num || num === '-') return;
+      navigator.clipboard.writeText(num);
+      mostrarToast('Número copiado: ' + num);
+    }
+
+    function renderGrafico() {
+      const conteo = {};
+      filteredRows.forEach(r => {
+        const u = r.usuario || 'Sin asignar';
+        conteo[u] = (conteo[u] || 0) + 1;
+      });
+
+      const labels = Object.keys(conteo);
+      const data = Object.values(conteo);
+
+      const ctx = document.getElementById('chartUsuarios').getContext('2d');
+      if (chartInstance) chartInstance.destroy();
+
+      chartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Registros',
+            data,
+            backgroundColor: '#3b82f6',
+            borderRadius: 5,
+            maxBarThickness: 48
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { precision: 0, color: '#64748b' },
+              grid: { color: '#f1f5f9' }
+            },
+            x: {
+              ticks: { color: '#475569' },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    function mostrarToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+  </script>
+</body>
+</html>
