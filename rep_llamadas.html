@@ -99,7 +99,7 @@
     .box-val.code { color: var(--pink); font-family: monospace; }
 
     .edit-input {
-      width: 100%; padding: 5px 8px; border: 1px solid #93c5fd;
+      width: 100%; padding: 6px 8px; border: 1px solid #93c5fd;
       border-radius: 5px; font-size: 12.5px; background: #fff; color: #0f172a;
     }
     .edit-input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 2px rgba(37,99,235,0.12); }
@@ -243,8 +243,7 @@
         </div>
         <div class="box span-3">
           <div class="box-label">Motivo (Col G)</div>
-          <div id="viewMotivo" class="box-val">-</div>
-          <input id="editMotivo" class="edit-input" style="display:none;" placeholder="Motivo del no realizado">
+          <select id="selMotivo" class="edit-input"></select>
         </div>
       </div>
     </div>
@@ -341,10 +340,34 @@
     // 🔗 REEMPLAZA ESTA URL CON LA URL /exec DE TU APLICACIÓN WEB DE GOOGLE APPS SCRIPT
     const API_URL = 'https://script.google.com/macros/s/AKfycbxJmtoTOULHHnbKTJDSk2cSwZtQRur-_fwH8jGVRbutl_qlP4ZtRjguIujsYNtnv-YVmw/exec';
 
+    const MOTIVOS_OPCIONES = [
+      'CLIENTE CUENTA CON CABLEADO UTP PROPIO EN SU RED INTERNA.',
+      'CLIENTE NO AUTORIZA CABLEADO VISIBLE PARA CONSERVAR LA ESTÉTICA DEL DOMICILIO.',
+      'CLIENTE NO AUTORIZA REALIZAR PERFORACIONES EN LA INFRAESTRUCTURA DEL INMUEBLE.',
+      'EL CLIENTE SOLICITA QUE EL EQUIPO ADICIONAL SEA INSTALADO EN UN AMBIENTE DISTINTO AL LUGAR DONDE SE ENCUENTRA UBICADA LA ONT.',
+      'CLIENTE NO CUENTA CON AUTORIZACIÓN DE LA ADMINISTRACIÓN O DEL PROPIETARIO PARA REALIZAR TRABAJOS.',
+      'CLIENTE DESCONOCE LAS CARACTERÍSTICAS DE SU PLAN. NO SE REQUIERE INSTALACIÓN DE EXTENSOR NI CABLEADO UTP DEBIDO A QUE LA VIVIENDA ES PEQUEÑA Y TIENE COBERTURA SUFICIENTE'
+    ];
+
     let allRows = [], filteredRows = [], selected = null, chart = null;
     let modoEdicionForzado = false;
 
-    document.addEventListener('DOMContentLoaded', cargarDatos);
+    document.addEventListener('DOMContentLoaded', () => {
+      poblarMotivos('');
+      cargarDatos();
+    });
+
+    function poblarMotivos(valorActual) {
+      const sel = document.getElementById('selMotivo');
+      const limpio = String(valorActual || '').trim();
+      let html = '<option value="">-- Seleccionar motivo --</option>';
+      if (limpio && !MOTIVOS_OPCIONES.includes(limpio)) {
+        html += `<option value="${esc(limpio)}">${esc(limpio)} (actual en hoja)</option>`;
+      }
+      html += MOTIVOS_OPCIONES.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
+      sel.innerHTML = html;
+      sel.value = limpio;
+    }
 
     async function cargarDatos() {
       const statusEl = document.getElementById('syncStatus');
@@ -437,14 +460,12 @@
       const fields = [
         { key: 'cliente',  view: 'viewCliente',  edit: 'editCliente',  wrap: null },
         { key: 'telefono', view: 'dTelefono',    edit: 'editTelefono', wrap: 'viewTelWrap' },
-        { key: 'motivo',   view: 'viewMotivo',   edit: 'editMotivo',   wrap: null },
         { key: 'detalle',  view: 'viewDetalle',  edit: 'editDetalle',  wrap: null }
       ];
 
       fields.forEach(f => {
         const val = String(r[f.key] || '').trim();
-        const isEmpty = val === '';
-        const showInput = modoEdicionForzado || isEmpty;
+        const showInput = modoEdicionForzado || val === '';
 
         const inputEl = document.getElementById(f.edit);
         inputEl.value = val;
@@ -556,10 +577,10 @@
       document.getElementById('dTelefono').textContent   = r.telefono || '-';
       document.getElementById('dTecnico').textContent    = r.tecnico || '-';
       document.getElementById('dTarea').textContent      = r.tarea_creada || r.id_utp || '-';
-      document.getElementById('viewMotivo').textContent  = r.motivo || '-';
       document.getElementById('viewDetalle').textContent = r.detalle || '-';
       document.getElementById('dLlamar').href            = r.telefono ? `tel:${r.telefono}` : '#';
 
+      poblarMotivos(r.motivo);
       aplicarModoCampos(r);
 
       document.getElementById('selEstado').value = normEstado(r.estado);
@@ -578,15 +599,15 @@
     function leerDatosEditados() {
       const clienteInput  = document.getElementById('editCliente');
       const telefonoInput = document.getElementById('editTelefono');
-      const motivoInput   = document.getElementById('editMotivo');
       const detalleInput  = document.getElementById('editDetalle');
+      const motivoSelect  = document.getElementById('selMotivo');
 
-      const cliente  = clienteInput.style.display !== 'none'  ? clienteInput.value.trim()  : selected.cliente;
-      const telefono = telefonoInput.style.display !== 'none' ? telefonoInput.value.trim() : selected.telefono;
-      const motivo   = motivoInput.style.display !== 'none'   ? motivoInput.value.trim()   : selected.motivo;
-      const detalle  = detalleInput.style.display !== 'none'  ? detalleInput.value.trim()  : selected.detalle;
-
-      return { cliente, telefono, motivo, detalle };
+      return {
+        cliente:  clienteInput.style.display !== 'none'  ? clienteInput.value.trim()  : selected.cliente,
+        telefono: telefonoInput.style.display !== 'none' ? telefonoInput.value.trim() : selected.telefono,
+        detalle:  detalleInput.style.display !== 'none'  ? detalleInput.value.trim()  : selected.detalle,
+        motivo:   motivoSelect.value.trim()
+      };
     }
 
     async function guardarTodo(estadoForzado) {
@@ -649,7 +670,7 @@
     }
 
     function esc(s) {
-      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
   </script>
 </body>
