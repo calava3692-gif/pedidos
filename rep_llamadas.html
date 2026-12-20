@@ -32,19 +32,13 @@
     }
 
     .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 12px; flex-wrap: wrap;
     }
-
     .header-title { display: flex; align-items: center; gap: 10px; }
     .header-title i { font-size: 22px; color: var(--blue); }
     .header-title h1 { font-size: 19px; font-weight: 700; color: #0f172a; }
     .header-title p { font-size: 12px; color: var(--text-muted); }
-
     .header-actions { display: flex; gap: 8px; }
 
     .btn {
@@ -62,47 +56,53 @@
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-      margin-bottom: 12px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 8px; padding: 14px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); margin-bottom: 12px;
     }
 
+    .card-header-flex {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+    }
     .card-title {
       font-size: 13.5px; font-weight: 700; color: #334155;
-      margin-bottom: 10px; display: flex; align-items: center; gap: 7px;
+      display: flex; align-items: center; gap: 7px; margin: 0;
     }
     .card-title i { color: var(--blue); }
 
-    /* 1. FILA SUPERIOR: LLAMADA (IZQ) + GESTIÓN (DER) */
+    .nav-pendientes { display: flex; align-items: center; gap: 6px; }
+    .nav-counter {
+      font-size: 11.5px; font-weight: 700; color: #92400e;
+      background: #fef3c7; border: 1px solid #fde68a;
+      padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+    }
+
+    /* 1. FILA SUPERIOR */
     .top-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 12px;
-      margin-bottom: 12px;
+      display: grid; grid-template-columns: 1.35fr 0.85fr;
+      gap: 12px; margin-bottom: 12px;
     }
     @media (max-width: 960px) { .top-grid { grid-template-columns: 1fr; } }
 
-    .client-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
+    .client-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     @media (max-width: 640px) { .client-grid { grid-template-columns: 1fr 1fr; } }
 
     .box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 8px 10px;
+      background: #f8fafc; border: 1px solid var(--border);
+      border-radius: 6px; padding: 8px 10px;
     }
     .box.span-2 { grid-column: span 2; }
     .box.span-3 { grid-column: 1 / -1; }
-    .box-label { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 2px; }
+    .box-label { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 3px; }
     .box-val { font-size: 13px; font-weight: 600; color: #0f172a; word-break: break-word; }
     .box-val.code { color: var(--pink); font-family: monospace; }
+
+    .edit-input {
+      width: 100%; padding: 5px 8px; border: 1px solid #93c5fd;
+      border-radius: 5px; font-size: 12.5px; background: #fff; color: #0f172a;
+    }
+    .edit-input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 2px rgba(37,99,235,0.12); }
 
     .phone-wrap { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .mini-btn {
@@ -119,22 +119,11 @@
     .actions-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
     .note { font-size: 11.5px; color: var(--text-muted); margin-top: 8px; }
 
-    /* 2. FILA MEDIA: KPIs + GRÁFICO COMPACTO */
-    .mid-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
+    /* 2. FILA MEDIA */
+    .mid-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 12px; margin-bottom: 12px; }
     @media (max-width: 960px) { .mid-grid { grid-template-columns: 1fr; } }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      height: 100%;
-    }
-
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; height: 100%; }
     .kpi {
       background: #fff; border: 1px solid var(--border); border-left-width: 4px;
       border-radius: 8px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center;
@@ -150,23 +139,15 @@
     .kpi.green .kpi-val { color: var(--green); }
     .kpi.sky .kpi-val { color: #0284c7; }
 
-    /* 3. FILA INFERIOR: FILTROS + TABLA AMPLIA */
+    /* 3. FILA INFERIOR */
     .filters {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr 1fr auto;
-      gap: 10px;
-      align-items: end;
-      margin-bottom: 10px;
+      display: grid; grid-template-columns: 1.6fr 1fr 1fr auto;
+      gap: 10px; align-items: end; margin-bottom: 10px;
     }
     @media (max-width: 820px) { .filters { grid-template-columns: 1fr 1fr; } }
     .filters label { display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 3px; }
 
-    .table-wrap {
-      max-height: 440px;
-      overflow: auto;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-    }
+    .table-wrap { max-height: 440px; overflow: auto; border: 1px solid var(--border); border-radius: 6px; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; }
     thead th {
       position: sticky; top: 0; background: #f8fafc; color: #334155;
@@ -212,28 +193,45 @@
     </div>
   </div>
 
-  <!-- 1. SUPERIOR: DATOS DE LLAMADA (IZQ) + GESTIÓN DE ESTADO (DER) -->
+  <!-- 1. SUPERIOR -->
   <div class="top-grid">
     <div class="card" style="margin-bottom:0;">
-      <div class="card-title"><i class="bi bi-person-lines-fill"></i> Datos para Llamar al Cliente</div>
+      <div class="card-header-flex">
+        <div class="card-title"><i class="bi bi-person-lines-fill"></i> Datos para Llamar al Cliente</div>
+        <div class="nav-pendientes">
+          <span class="nav-counter" id="pendCounter">Pendientes: 0 / 0</span>
+          <button class="btn" id="btnPrevPend" onclick="navegarPendiente(-1)" title="Anterior Pendiente" disabled>
+            <i class="bi bi-arrow-left"></i>
+          </button>
+          <button class="btn" id="btnNextPend" onclick="navegarPendiente(1)" title="Siguiente Pendiente" disabled>
+            <i class="bi bi-arrow-right"></i>
+          </button>
+          <button class="btn btn-outline-blue" id="btnToggleEdit" onclick="toggleEdicion()" disabled>
+            <i class="bi bi-pencil-square"></i> Editar
+          </button>
+        </div>
+      </div>
+
       <div class="client-grid">
         <div class="box span-2">
-          <div class="box-label">Cliente</div>
-          <div class="box-val" id="dCliente">Selecciona un cliente en la tabla...</div>
+          <div class="box-label">Cliente (Col C)</div>
+          <div id="viewCliente" class="box-val">-</div>
+          <input id="editCliente" class="edit-input" style="display:none;" placeholder="Nombre del cliente">
         </div>
         <div class="box">
           <div class="box-label">Login</div>
           <div class="box-val code" id="dLogin">-</div>
         </div>
         <div class="box">
-          <div class="box-label">Teléfono</div>
-          <div class="phone-wrap">
+          <div class="box-label">Teléfono (Col F)</div>
+          <div class="phone-wrap" id="viewTelWrap">
             <span class="box-val" id="dTelefono">-</span>
             <span>
               <button class="mini-btn" onclick="copiarTel()" title="Copiar"><i class="bi bi-clipboard"></i></button>
               <a class="mini-btn" id="dLlamar" href="#" title="Llamar"><i class="bi bi-telephone"></i></a>
             </span>
           </div>
+          <input id="editTelefono" class="edit-input" style="display:none;" placeholder="Ej. 0991234567">
         </div>
         <div class="box">
           <div class="box-label">Tecnico</div>
@@ -244,8 +242,9 @@
           <div class="box-val" id="dTarea">-</div>
         </div>
         <div class="box span-3">
-          <div class="box-label">Motivo</div>
-          <div class="box-val" id="dMotivo">-</div>
+          <div class="box-label">Motivo (Col G)</div>
+          <div id="viewMotivo" class="box-val">-</div>
+          <input id="editMotivo" class="edit-input" style="display:none;" placeholder="Motivo del no realizado">
         </div>
       </div>
     </div>
@@ -260,23 +259,24 @@
       </select>
 
       <div class="actions-row">
-        <button class="btn btn-blue" id="btnGuardar" onclick="guardarEstado()" disabled>
-          <i class="bi bi-save"></i> Guardar Estado
+        <button class="btn btn-blue" id="btnGuardar" onclick="guardarTodo()" disabled>
+          <i class="bi bi-save"></i> Guardar Cambios
         </button>
         <button class="btn btn-green" id="btnContactado" onclick="procesarContactado()" disabled>
           <i class="bi bi-check2-circle"></i> Marcar Procesado
         </button>
       </div>
-      <div class="note"><i class="bi bi-info-circle"></i> <strong>Marcar Procesado</strong> se habilita solo cuando el estado es <strong>Contactado</strong>.</div>
+      <div class="note"><i class="bi bi-info-circle"></i> Si un campo está vacío se habilita para editar; al guardar actualiza la hoja.</div>
 
       <div class="box" style="margin-top:10px;">
-        <div class="box-label">Detalle</div>
-        <div class="box-val" id="dDetalle" style="font-size:12px;font-weight:500;">-</div>
+        <div class="box-label">Detalle (Col I)</div>
+        <div id="viewDetalle" class="box-val" style="font-size:12px;font-weight:500;">-</div>
+        <input id="editDetalle" class="edit-input" style="display:none;" placeholder="Detalle / observación">
       </div>
     </div>
   </div>
 
-  <!-- 2. FILA MEDIA: KPIs + GRÁFICO COMPACTO -->
+  <!-- 2. FILA MEDIA -->
   <div class="mid-grid">
     <div class="kpi-grid">
       <div class="kpi blue"><div class="kpi-label">Total Registros</div><div class="kpi-val" id="kTotal">0</div></div>
@@ -291,7 +291,7 @@
     </div>
   </div>
 
-  <!-- 3. INFERIOR: FILTROS + LISTADO DE CLIENTES -->
+  <!-- 3. FILA INFERIOR -->
   <div class="card">
     <div class="filters">
       <div>
@@ -342,6 +342,7 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbxJmtoTOULHHnbKTJDSk2cSwZtQRur-_fwH8jGVRbutl_qlP4ZtRjguIujsYNtnv-YVmw/exec';
 
     let allRows = [], filteredRows = [], selected = null, chart = null;
+    let modoEdicionForzado = false;
 
     document.addEventListener('DOMContentLoaded', cargarDatos);
 
@@ -351,7 +352,7 @@
 
       if (!API_URL || API_URL.includes('PEGA_AQUI')) {
         statusEl.textContent = 'Falta configurar API_URL con tu enlace /exec de Apps Script';
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:20px;color:#dc2626;font-weight:600;">Configura la constante API_URL en el script con tu URL /exec de Google Apps Script.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:20px;color:#dc2626;font-weight:600;">Configura API_URL con tu URL /exec.</td></tr>';
         return;
       }
 
@@ -365,13 +366,18 @@
         statusEl.textContent = `Sincronizado (${allRows.length} registros) · Columna K (Accion)`;
         poblarTecnicos();
         filtrar();
-        if (allRows.length) {
-          const sigueExistiendo = selected && allRows.some(r => r.rowNumber === selected.rowNumber);
-          seleccionar(sigueExistiendo ? selected.rowNumber : allRows[0].rowNumber);
+
+        const pendientes = getPendientes();
+        if (selected && allRows.some(r => r.rowNumber === selected.rowNumber)) {
+          seleccionar(selected.rowNumber);
+        } else if (pendientes.length) {
+          seleccionar(pendientes[0].rowNumber);
+        } else if (allRows.length) {
+          seleccionar(allRows[0].rowNumber);
         }
         toast('Datos actualizados');
       } catch (err) {
-        statusEl.textContent = 'Error al conectar con la API de Apps Script';
+        statusEl.textContent = 'Error al conectar con la API';
         tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:20px;color:#dc2626;">Error: ${esc(err.message)}</td></tr>`;
         toast('Error: ' + err.message);
       }
@@ -382,6 +388,78 @@
       if (s.includes('contact')) return 'Contactado';
       if (s.includes('proces')) return 'Procesado';
       return 'Pendiente';
+    }
+
+    function getPendientes() {
+      return allRows.filter(r => normEstado(r.estado) === 'Pendiente');
+    }
+
+    function actualizarNavPendientes() {
+      const pend = getPendientes();
+      const btnPrev = document.getElementById('btnPrevPend');
+      const btnNext = document.getElementById('btnNextPend');
+      const counter = document.getElementById('pendCounter');
+
+      if (!pend.length) {
+        counter.textContent = 'Pendientes: 0 / 0';
+        btnPrev.disabled = true;
+        btnNext.disabled = true;
+        return;
+      }
+
+      const idx = selected ? pend.findIndex(r => r.rowNumber === selected.rowNumber) : -1;
+      counter.textContent = idx >= 0
+        ? `Pendientes: ${idx + 1} / ${pend.length}`
+        : `Pendientes: - / ${pend.length}`;
+      btnPrev.disabled = pend.length <= 1;
+      btnNext.disabled = pend.length <= 1;
+    }
+
+    function navegarPendiente(dir) {
+      const pend = getPendientes();
+      if (!pend.length) return;
+      let idx = selected ? pend.findIndex(r => r.rowNumber === selected.rowNumber) : -1;
+      if (idx === -1) {
+        seleccionar(pend[0].rowNumber);
+        return;
+      }
+      const nextIdx = (idx + dir + pend.length) % pend.length;
+      seleccionar(pend[nextIdx].rowNumber);
+    }
+
+    function toggleEdicion() {
+      if (!selected) return;
+      modoEdicionForzado = !modoEdicionForzado;
+      aplicarModoCampos(selected);
+    }
+
+    function aplicarModoCampos(r) {
+      const fields = [
+        { key: 'cliente',  view: 'viewCliente',  edit: 'editCliente',  wrap: null },
+        { key: 'telefono', view: 'dTelefono',    edit: 'editTelefono', wrap: 'viewTelWrap' },
+        { key: 'motivo',   view: 'viewMotivo',   edit: 'editMotivo',   wrap: null },
+        { key: 'detalle',  view: 'viewDetalle',  edit: 'editDetalle',  wrap: null }
+      ];
+
+      fields.forEach(f => {
+        const val = String(r[f.key] || '').trim();
+        const isEmpty = val === '';
+        const showInput = modoEdicionForzado || isEmpty;
+
+        const inputEl = document.getElementById(f.edit);
+        inputEl.value = val;
+        inputEl.style.display = showInput ? 'block' : 'none';
+
+        if (f.wrap) {
+          document.getElementById(f.wrap).style.display = showInput ? 'none' : 'flex';
+        } else {
+          document.getElementById(f.view).style.display = showInput ? 'none' : 'block';
+        }
+      });
+
+      document.getElementById('btnToggleEdit').innerHTML = modoEdicionForzado
+        ? '<i class="bi bi-eye"></i> Ver'
+        : '<i class="bi bi-pencil-square"></i> Editar';
     }
 
     function poblarTecnicos() {
@@ -407,6 +485,7 @@
       renderKPIs();
       renderChart();
       renderTabla();
+      actualizarNavPendientes();
     }
 
     function limpiarFiltros() {
@@ -470,19 +549,24 @@
       const r = allRows.find(x => x.rowNumber === rowNumber);
       if (!r) return;
       selected = r;
+      modoEdicionForzado = false;
 
-      document.getElementById('dCliente').textContent  = r.cliente || '(Sin nombre en hoja)';
-      document.getElementById('dLogin').textContent    = r.login || '-';
-      document.getElementById('dTelefono').textContent = r.telefono || '-';
-      document.getElementById('dTecnico').textContent  = r.tecnico || '-';
-      document.getElementById('dTarea').textContent    = r.tarea_creada || r.id_utp || '-';
-      document.getElementById('dMotivo').textContent   = r.motivo || '-';
-      document.getElementById('dDetalle').textContent  = r.detalle || '-';
-      document.getElementById('dLlamar').href          = r.telefono ? `tel:${r.telefono}` : '#';
+      document.getElementById('viewCliente').textContent = r.cliente || '-';
+      document.getElementById('dLogin').textContent      = r.login || '-';
+      document.getElementById('dTelefono').textContent   = r.telefono || '-';
+      document.getElementById('dTecnico').textContent    = r.tecnico || '-';
+      document.getElementById('dTarea').textContent      = r.tarea_creada || r.id_utp || '-';
+      document.getElementById('viewMotivo').textContent  = r.motivo || '-';
+      document.getElementById('viewDetalle').textContent = r.detalle || '-';
+      document.getElementById('dLlamar').href            = r.telefono ? `tel:${r.telefono}` : '#';
+
+      aplicarModoCampos(r);
 
       document.getElementById('selEstado').value = normEstado(r.estado);
       document.getElementById('btnGuardar').disabled = false;
+      document.getElementById('btnToggleEdit').disabled = false;
       evaluarContactado();
+      actualizarNavPendientes();
       renderTabla();
     }
 
@@ -491,12 +575,27 @@
       document.getElementById('btnContactado').disabled = !(selected && est === 'Contactado');
     }
 
-    async function guardarEstado(forzado) {
+    function leerDatosEditados() {
+      const clienteInput  = document.getElementById('editCliente');
+      const telefonoInput = document.getElementById('editTelefono');
+      const motivoInput   = document.getElementById('editMotivo');
+      const detalleInput  = document.getElementById('editDetalle');
+
+      const cliente  = clienteInput.style.display !== 'none'  ? clienteInput.value.trim()  : selected.cliente;
+      const telefono = telefonoInput.style.display !== 'none' ? telefonoInput.value.trim() : selected.telefono;
+      const motivo   = motivoInput.style.display !== 'none'   ? motivoInput.value.trim()   : selected.motivo;
+      const detalle  = detalleInput.style.display !== 'none'  ? detalleInput.value.trim()  : selected.detalle;
+
+      return { cliente, telefono, motivo, detalle };
+    }
+
+    async function guardarTodo(estadoForzado) {
       if (!selected) return;
-      const nuevo = forzado || document.getElementById('selEstado').value;
+      const nuevoEstado = estadoForzado || document.getElementById('selEstado').value;
+      const datos = leerDatosEditados();
+
       const btnG = document.getElementById('btnGuardar');
       const btnC = document.getElementById('btnContactado');
-
       btnG.disabled = true;
       btnC.disabled = true;
 
@@ -504,15 +603,24 @@
         const res = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ rowNumber: selected.rowNumber, nuevoEstado: nuevo })
+          body: JSON.stringify({
+            rowNumber: selected.rowNumber,
+            nuevoEstado,
+            datos
+          })
         });
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || 'No se pudo actualizar');
 
-        selected.estado = nuevo;
-        document.getElementById('selEstado').value = nuevo;
+        selected.estado   = nuevoEstado;
+        selected.cliente  = datos.cliente;
+        selected.telefono = datos.telefono;
+        selected.motivo   = datos.motivo;
+        selected.detalle  = datos.detalle;
+
+        seleccionar(selected.rowNumber);
         filtrar();
-        toast(`Fila ${selected.rowNumber} guardada en columna K como ${nuevo}`);
+        toast(`Fila ${selected.rowNumber} actualizada (${nuevoEstado})`);
       } catch (err) {
         toast('Error al guardar: ' + err.message);
       } finally {
@@ -523,7 +631,7 @@
 
     function procesarContactado() {
       if (!selected || document.getElementById('selEstado').value !== 'Contactado') return;
-      guardarEstado('Procesado');
+      guardarTodo('Procesado');
     }
 
     function copiarTel() {
