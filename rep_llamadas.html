@@ -39,13 +39,13 @@
     .header-title i { font-size: 22px; color: var(--blue); }
     .header-title h1 { font-size: 19px; font-weight: 700; color: #0f172a; }
     .header-title p { font-size: 12px; color: var(--text-muted); }
-    .header-actions { display: flex; gap: 8px; }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .btn {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 7px 13px; border-radius: 6px; font-size: 12.5px; font-weight: 600;
       border: 1px solid var(--border); background: #fff; color: var(--text-main);
-      cursor: pointer; transition: 0.15s;
+      cursor: pointer; transition: 0.15s; text-decoration: none;
     }
     .btn:hover:not(:disabled) { background: #f8fafc; }
     .btn-blue { background: var(--blue); color: #fff; border-color: var(--blue); }
@@ -80,7 +80,7 @@
 
     /* 1. FILA SUPERIOR */
     .top-grid {
-      display: grid; grid-template-columns: 1.35fr 0.85fr;
+      display: grid; grid-template-columns: 1.25fr 1fr;
       gap: 12px; margin-bottom: 12px;
     }
     @media (max-width: 960px) { .top-grid { grid-template-columns: 1fr; } }
@@ -102,7 +102,14 @@
       width: 100%; padding: 6px 8px; border: 1px solid #93c5fd;
       border-radius: 5px; font-size: 12.5px; background: #fff; color: #0f172a;
     }
-    .edit-input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 2px rgba(37,99,235,0.12); }
+    .edit-textarea {
+      width: 100%; min-height: 115px; padding: 8px 10px; border: 1px solid #93c5fd;
+      border-radius: 6px; font-size: 12.5px; line-height: 1.45;
+      background: #fff; color: #0f172a; resize: vertical; font-family: inherit;
+    }
+    .edit-input:focus, .edit-textarea:focus {
+      outline: none; border-color: var(--blue); box-shadow: 0 0 0 2px rgba(37,99,235,0.12);
+    }
 
     .phone-wrap { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .mini-btn {
@@ -188,6 +195,7 @@
       </div>
     </div>
     <div class="header-actions">
+      <button class="btn" onclick="volverMenuPrincipal()"><i class="bi bi-house-door-fill"></i> Menú Principal</button>
       <button class="btn btn-outline-blue" onclick="cargarDatos()"><i class="bi bi-arrow-clockwise"></i> Refrescar</button>
       <button class="btn btn-red" onclick="window.print()"><i class="bi bi-file-earmark-pdf-fill"></i> Exportar PDF</button>
     </div>
@@ -238,7 +246,7 @@
           <div class="box-val" style="color:var(--blue);" id="dTecnico">-</div>
         </div>
         <div class="box">
-          <div class="box-label">Tarea_Creada / ID</div>
+          <div class="box-label">Tarea_Creada / ID_UTP</div>
           <div class="box-val" id="dTarea">-</div>
         </div>
         <div class="box span-3">
@@ -250,7 +258,7 @@
 
     <div class="card" style="margin-bottom:0;">
       <div class="card-title"><i class="bi bi-sliders"></i> Gestión de Estado</div>
-      <label style="font-size:11.5px;font-weight:700;color:#475569;display:block;margin-bottom:4px;">Estado (Columna K - Accion):</label>
+      <label style="font-size:11.5px;font-weight:700;color:#475569;display:block;margin-bottom:4px;margin-top:6px;">Estado (Columna K - Accion):</label>
       <select id="selEstado" onchange="evaluarContactado()">
         <option value="Pendiente">Pendiente</option>
         <option value="Contactado">Contactado</option>
@@ -265,12 +273,12 @@
           <i class="bi bi-check2-circle"></i> Marcar Procesado
         </button>
       </div>
-      <div class="note"><i class="bi bi-info-circle"></i> Si un campo está vacío se habilita para editar; al guardar actualiza la hoja.</div>
+      <div class="note"><i class="bi bi-info-circle"></i> Marcar Procesado actualiza <b>UTP-NO REALIZADO</b> y pone en <b>Realizado</b> la Col. K de <b>Tareas</b> por <code>ID_UTP</code>.</div>
 
       <div class="box" style="margin-top:10px;">
-        <div class="box-label">Detalle (Col I)</div>
-        <div id="viewDetalle" class="box-val" style="font-size:12px;font-weight:500;">-</div>
-        <input id="editDetalle" class="edit-input" style="display:none;" placeholder="Detalle / observación">
+        <div class="box-label">Detalle / Observación (Col I)</div>
+        <div id="viewDetalle" class="box-val" style="font-size:12px;font-weight:500;line-height:1.45;">-</div>
+        <textarea id="editDetalle" class="edit-textarea" style="display:none;" placeholder="Escribe o modifica el párrafo de detalle / observación..."></textarea>
       </div>
     </div>
   </div>
@@ -294,8 +302,8 @@
   <div class="card">
     <div class="filters">
       <div>
-        <label>Buscar (Cliente / Login / Teléfono / Tarea):</label>
-        <input type="text" id="fTexto" placeholder="Ej. CECILIO, md-bnf..., 0986..." oninput="filtrar()">
+        <label>Buscar (Cliente / Login / Teléfono / Tarea / ID_UTP):</label>
+        <input type="text" id="fTexto" placeholder="Ej. CECILIO, md-bnf..., UTP-179..." oninput="filtrar()">
       </div>
       <div>
         <label>Tecnico:</label>
@@ -323,7 +331,7 @@
             <th>Tecnico</th>
             <th>Teléfono</th>
             <th>Motivo</th>
-            <th>Tarea</th>
+            <th>Tarea / ID_UTP</th>
             <th>Estado (K)</th>
           </tr>
         </thead>
@@ -339,6 +347,8 @@
   <script>
     // 🔗 REEMPLAZA ESTA URL CON LA URL /exec DE TU APLICACIÓN WEB DE GOOGLE APPS SCRIPT
     const API_URL = 'https://script.google.com/macros/s/AKfycbxJmtoTOULHHnbKTJDSk2cSwZtQRur-_fwH8jGVRbutl_qlP4ZtRjguIujsYNtnv-YVmw/exec';
+    // 🔗 Ajusta esta ruta si tu menú principal tiene otro nombre de archivo
+    const MENU_URL = './index.html';
 
     const MOTIVOS_OPCIONES = [
       'CLIENTE CUENTA CON CABLEADO UTP PROPIO EN SU RED INTERNA.',
@@ -356,6 +366,14 @@
       poblarMotivos('');
       cargarDatos();
     });
+
+    function volverMenuPrincipal() {
+      if (window.history.length > 1 && document.referrer && document.referrer.includes(window.location.host)) {
+        window.history.back();
+      } else {
+        window.location.href = MENU_URL;
+      }
+    }
 
     function poblarMotivos(valorActual) {
       const sel = document.getElementById('selMotivo');
@@ -497,7 +515,8 @@
       const est = document.getElementById('fEstado').value;
 
       filteredRows = allRows.filter(r => {
-        const mQ = !q || [r.cliente, r.login, r.telefono, r.tarea_creada, r.motivo].some(x => String(x || '').toLowerCase().includes(q));
+        const mQ = !q || [r.cliente, r.login, r.telefono, r.tarea_creada, r.id_utp, r.motivo]
+          .some(x => String(x || '').toLowerCase().includes(q));
         const mT = !tec || r.tecnico === tec;
         const mE = !est || normEstado(r.estado) === est;
         return mQ && mT && mE;
@@ -560,7 +579,7 @@
             <td class="td-user">${esc(r.tecnico)}</td>
             <td>${esc(r.telefono)}</td>
             <td>${esc(r.motivo)}</td>
-            <td>${esc(r.tarea_creada)}</td>
+            <td>${esc(r.tarea_creada || r.id_utp || '-')}</td>
             <td><span class="badge ${cls}">${e}</span></td>
           </tr>`;
       }).join('');
@@ -576,7 +595,7 @@
       document.getElementById('dLogin').textContent      = r.login || '-';
       document.getElementById('dTelefono').textContent   = r.telefono || '-';
       document.getElementById('dTecnico').textContent    = r.tecnico || '-';
-      document.getElementById('dTarea').textContent      = r.tarea_creada || r.id_utp || '-';
+      document.getElementById('dTarea').textContent      = r.id_utp || r.tarea_creada || '-';
       document.getElementById('viewDetalle').textContent = r.detalle || '-';
       document.getElementById('dLlamar').href            = r.telefono ? `tel:${r.telefono}` : '#';
 
@@ -610,10 +629,11 @@
       };
     }
 
-    async function guardarTodo(estadoForzado) {
+    async function guardarTodo(estadoForzado, marcarTareaRealizada = false) {
       if (!selected) return;
       const nuevoEstado = estadoForzado || document.getElementById('selEstado').value;
       const datos = leerDatosEditados();
+      const idUtp = String(selected.id_utp || selected.tarea_creada || '').trim();
 
       const btnG = document.getElementById('btnGuardar');
       const btnC = document.getElementById('btnContactado');
@@ -625,8 +645,11 @@
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
+            accion: marcarTareaRealizada ? 'marcar_procesado_utp' : 'actualizar_utp',
             rowNumber: selected.rowNumber,
+            id_utp: idUtp,
             nuevoEstado,
+            estadoTareas: marcarTareaRealizada ? 'Realizado' : undefined,
             datos
           })
         });
@@ -641,7 +664,15 @@
 
         seleccionar(selected.rowNumber);
         filtrar();
-        toast(`Fila ${selected.rowNumber} actualizada (${nuevoEstado})`);
+
+        if (marcarTareaRealizada) {
+          const msgTareas = data.tareasActualizada
+            ? ` · Tareas (${idUtp || 'ID'}) → Realizado`
+            : ` · Aviso: ID_UTP no encontrado en Tareas`;
+          toast(`Fila ${selected.rowNumber} Procesada${msgTareas}`);
+        } else {
+          toast(`Fila ${selected.rowNumber} actualizada (${nuevoEstado})`);
+        }
       } catch (err) {
         toast('Error al guardar: ' + err.message);
       } finally {
@@ -652,7 +683,7 @@
 
     function procesarContactado() {
       if (!selected || document.getElementById('selEstado').value !== 'Contactado') return;
-      guardarTodo('Procesado');
+      guardarTodo('Procesado', true);
     }
 
     function copiarTel() {
@@ -666,7 +697,7 @@
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 2500);
+      setTimeout(() => el.classList.remove('show'), 3200);
     }
 
     function esc(s) {
