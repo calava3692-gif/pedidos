@@ -22,22 +22,24 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --bg-color: #0b0f19;
-            --card-bg: #151d2a;
-            --card-inner-bg: #0f1623;
-            --input-bg: #0b101b;
-            --border-color: #232f45;
-            --text-main: #e2e8f0;
-            --text-muted: #8a99ad;
-            --btn-primary: #2d5b88;
-            --btn-primary-hover: #3b73aa;
-            --btn-secondary: #243246;
-            --btn-secondary-hover: #31435e;
-            --btn-danger: #8f2d2d;
-            --btn-danger-hover: #b83a3a;
-            --badge-pending-bg: #9a4b11;
-            --badge-pending-text: #fef3c7;
-            --accent-blue: #38bdf8;
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --card-inner-bg: #f8fafc;
+            --input-bg: #ffffff;
+            --border-color: #cbd5e1;
+            --border-subtle: #e2e8f0;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --btn-primary: #2563eb;
+            --btn-primary-hover: #1d4ed8;
+            --btn-secondary: #ffffff;
+            --btn-secondary-hover: #f1f5f9;
+            --btn-danger: #dc2626;
+            --btn-danger-hover: #b91c1c;
+            --badge-pending-bg: #fef3c7;
+            --badge-pending-text: #b45309;
+            --badge-pending-border: #fcd34d;
+            --accent-blue: #2563eb;
         }
 
         body {
@@ -45,8 +47,6 @@
             padding: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: var(--bg-color);
-            background-image: radial-gradient(#1e293b 1px, transparent 1px);
-            background-size: 18px 18px;
             color: var(--text-main);
             display: flex;
             justify-content: center;
@@ -56,12 +56,12 @@
 
         .main-card {
             background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
             width: 100%;
             max-width: 850px;
             padding: 24px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
             box-sizing: border-box;
             margin: 20px;
         }
@@ -72,6 +72,8 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-subtle);
         }
 
         .card-header h2 {
@@ -80,29 +82,37 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            color: #ffffff;
-            font-weight: 600;
+            color: #0f172a;
+            font-weight: 700;
         }
 
         .btn-refresh {
             background-color: var(--btn-secondary);
             border: 1px solid var(--border-color);
             color: var(--accent-blue);
-            padding: 8px 12px;
+            padding: 8px 14px;
             border-radius: 6px;
             cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
             transition: all 0.2s ease;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
         }
 
         .btn-refresh:hover {
             background-color: var(--btn-secondary-hover);
+            border-color: #94a3b8;
+        }
+
+        .btn-refresh:hover i {
             transform: rotate(90deg);
+            transition: transform 0.2s ease;
         }
 
         /* Bloque de filtros */
         .filter-section {
             background-color: var(--card-inner-bg);
-            border: 1px solid var(--border-color);
+            border: 1px solid var(--border-subtle);
             border-radius: 10px;
             padding: 16px;
             margin-bottom: 20px;
@@ -135,10 +145,17 @@
             outline: none;
             width: 100%;
             box-sizing: border-box;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-control[readonly] {
+            background-color: #f1f5f9;
+            color: #334155;
         }
 
         .form-control:focus {
             border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
         }
 
         select.form-control {
@@ -157,7 +174,8 @@
             display: inline-block;
             background-color: var(--badge-pending-bg);
             color: var(--badge-pending-text);
-            font-weight: 600;
+            border: 1px solid var(--badge-pending-border);
+            font-weight: 700;
             padding: 6px 14px;
             border-radius: 6px;
             font-size: 13px;
@@ -192,6 +210,9 @@
         .table-container {
             margin-bottom: 20px;
             overflow-x: auto;
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            background-color: var(--card-bg);
         }
 
         .data-table {
@@ -201,41 +222,56 @@
         }
 
         .data-table th {
+            background-color: var(--card-inner-bg);
             color: var(--text-muted);
-            font-size: 13px;
-            font-weight: 600;
-            padding: 12px 10px;
-            border-bottom: 1px solid var(--border-color);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 12px 12px;
+            border-bottom: 1px solid var(--border-subtle);
         }
 
         .data-table td {
-            padding: 12px 10px;
+            padding: 12px 12px;
             font-size: 13px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            border-bottom: 1px solid var(--border-subtle);
             vertical-align: middle;
+        }
+
+        .data-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table tbody tr:hover {
+            background-color: #f8fafc;
         }
 
         .input-authorized {
             background-color: var(--input-bg);
             border: 1px solid var(--border-color);
-            color: #ffffff;
+            color: #0f172a;
             text-align: center;
             padding: 6px;
             border-radius: 6px;
             width: 65px;
             font-size: 14px;
+            font-weight: 600;
+            outline: none;
         }
 
         .input-authorized:focus {
             border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
         }
 
         .btn-sm-danger {
             background-color: var(--btn-danger);
             border: none;
-            border-radius: 5px;
-            padding: 6px 10px;
-            color: white;
+            border-radius: 6px;
+            padding: 7px 11px;
+            color: #ffffff;
             cursor: pointer;
             transition: background-color 0.2s ease;
         }
@@ -254,7 +290,6 @@
         .btn-action {
             width: 100%;
             padding: 12px;
-            border: none;
             border-radius: 8px;
             font-size: 15px;
             font-weight: 600;
@@ -265,40 +300,46 @@
             gap: 8px;
             text-decoration: none;
             box-sizing: border-box;
-            transition: background-color 0.2s ease;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
         }
 
         .btn-autorizar {
             background-color: var(--btn-primary);
+            border: 1px solid var(--btn-primary);
             color: #ffffff;
         }
 
         .btn-autorizar:hover {
             background-color: var(--btn-primary-hover);
+            border-color: var(--btn-primary-hover);
         }
 
         .btn-anular {
             background-color: var(--btn-danger);
+            border: 1px solid var(--btn-danger);
             color: #ffffff;
         }
 
         .btn-anular:hover {
             background-color: var(--btn-danger-hover);
+            border-color: var(--btn-danger-hover);
         }
 
         .btn-volver {
             background-color: var(--btn-secondary);
+            border: 1px solid var(--border-color);
             color: var(--text-main);
         }
 
         .btn-volver:hover {
             background-color: var(--btn-secondary-hover);
+            border-color: #94a3b8;
         }
 
         .empty-row {
             text-align: center;
             color: var(--text-muted);
-            padding: 20px !important;
+            padding: 22px !important;
         }
     </style>
 </head>
