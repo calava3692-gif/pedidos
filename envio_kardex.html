@@ -17,19 +17,22 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --bg-color: #0b0f19;
-            --card-bg: #151d2a;
-            --card-inner-bg: #0f1623;
-            --input-bg: #0b101b;
-            --border-color: #232f45;
-            --text-main: #e2e8f0;
-            --text-muted: #8a99ad;
-            --btn-primary: #1d4ed8;
-            --btn-primary-hover: #2563eb;
-            --btn-success: #15803d;
-            --btn-success-hover: #16a34a;
-            --btn-secondary: #243246;
-            --accent-blue: #38bdf8;
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --card-inner-bg: #f8fafc;
+            --input-bg: #ffffff;
+            --border-color: #cbd5e1;
+            --border-subtle: #e2e8f0;
+            --text-main: #0f172a;
+            --text-body: #334155;
+            --text-muted: #64748b;
+            --btn-primary: #2563eb;
+            --btn-primary-hover: #1d4ed8;
+            --btn-success: #16a34a;
+            --btn-success-hover: #15803d;
+            --btn-secondary: #ffffff;
+            --btn-secondary-hover: #f1f5f9;
+            --accent-blue: #2563eb;
         }
 
         body {
@@ -37,54 +40,118 @@
             padding: 20px;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: var(--bg-color);
-            background-image: radial-gradient(#1e293b 1px, transparent 1px);
-            background-size: 18px 18px;
-            color: var(--text-main);
+            color: var(--text-body);
             display: flex;
             justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            box-sizing: border-box;
         }
 
         .container {
             width: 100%;
-            max-width: 1200px;
+            max-width: 1280px;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 18px;
+        }
+
+        /* Barra superior */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .title-group h2 {
+            margin: 0;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-main);
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .title-group h2 i {
+            color: var(--accent-blue);
+        }
+
+        .title-group .subtitle {
+            margin: 3px 0 0;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .btn-back {
+            background-color: var(--btn-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        }
+
+        .btn-back:hover {
+            background-color: var(--btn-secondary-hover);
+            border-color: #94a3b8;
         }
 
         /* Panel de Control */
         .control-card {
             background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
+            border: 1px solid var(--border-subtle);
             border-radius: 12px;
             padding: 20px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+            box-sizing: border-box;
         }
 
-        .control-header {
+        .panel-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-subtle);
         }
 
-        .control-header h2 {
+        .panel-title {
             margin: 0;
-            font-size: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-main);
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
+        }
+
+        .panel-title i {
+            color: var(--accent-blue);
         }
 
         .email-form {
-            display: flex;
-            gap: 12px;
-            align-items: flex-end;
+            display: grid;
+            grid-template-columns: minmax(220px, 1fr) minmax(180px, 240px) auto;
+            gap: 14px;
+            align-items: end;
             background-color: var(--card-inner-bg);
-            padding: 15px;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            flex-wrap: wrap;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
         }
 
         .form-group {
@@ -93,14 +160,11 @@
             gap: 6px;
         }
 
-        .form-group.flex-grow {
-            flex-grow: 1;
-        }
-
         .form-group label {
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 700;
             color: var(--text-muted);
+            letter-spacing: 0.5px;
             text-transform: uppercase;
         }
 
@@ -108,51 +172,84 @@
             background-color: var(--input-bg);
             border: 1px solid var(--border-color);
             color: var(--text-main);
-            padding: 10px 12px;
+            padding: 9px 12px;
             border-radius: 6px;
-            font-size: 14px;
+            font-size: 13.5px;
+            font-weight: 500;
             outline: none;
+            width: 100%;
+            box-sizing: border-box;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .form-control:focus {
             border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        select.form-control {
+            cursor: pointer;
+            font-weight: 600;
         }
 
         .btn {
             padding: 10px 18px;
-            border-radius: 6px;
-            font-size: 14px;
+            border-radius: 8px;
+            font-size: 13.5px;
             font-weight: 600;
             cursor: pointer;
             border: none;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
-            transition: all 0.2s;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
         }
 
         .btn-send {
             background-color: var(--btn-primary);
-            color: white;
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2);
         }
 
-        .btn-send:hover {
+        .btn-send:hover:not(:disabled) {
             background-color: var(--btn-primary-hover);
         }
 
-        .btn-back {
-            background-color: var(--btn-secondary);
-            color: var(--text-main);
-            text-decoration: none;
+        /* Tarjeta de Vista Previa */
+        .preview-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+            box-sizing: border-box;
+        }
+
+        .preview-meta-pill {
+            font-size: 12px;
+            color: var(--text-muted);
+            background-color: var(--card-inner-bg);
+            border: 1px solid var(--border-subtle);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 600;
         }
 
         /* Estilos del Documento Oficial */
         .paper-wrapper {
             background-color: #ffffff;
             color: #000000;
+            border: 1px solid var(--border-color);
             border-radius: 8px;
-            padding: 25px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            padding: 22px;
+            box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.02);
             overflow-x: auto;
         }
 
@@ -162,6 +259,7 @@
             font-size: 11px;
             font-family: Arial, sans-serif;
             margin-top: 10px;
+            min-width: 920px;
         }
 
         .doc-table td, .doc-table th {
@@ -177,36 +275,62 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
+            gap: 12px;
         }
 
         .bg-gray-header {
-            background-color: #d9d9d9;
+            background-color: #e2e8f0;
+            color: #0f172a;
             font-weight: bold;
             font-size: 11px;
         }
 
         .status-msg {
             text-align: center;
-            padding: 20px;
+            padding: 28px 16px;
             font-size: 14px;
             color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        @media (max-width: 860px) {
+            .email-form {
+                grid-template-columns: 1fr;
+            }
+            .btn-send {
+                width: 100%;
+            }
         }
     </style>
 </head>
 <body>
 
     <div class="container">
+        <!-- Encabezado superior -->
+        <div class="top-bar">
+            <div class="title-group">
+                <h2><i class="fas fa-boxes-stacked"></i> Control de Kardex (Fibra y Cable)</h2>
+                <p class="subtitle">Consulta de bobinas, registro de tareas y seguimiento de consumos</p>
+            </div>
+            <a href="dashboard.html" class="btn-back">
+                <i class="fas fa-home"></i>
+                <span>Menú Principal</span>
+            </a>
+        </div>
+
         <!-- Panel superior de controles -->
         <div class="control-card">
-            <div class="control-header">
-                <h2><i class="fas fa-boxes-stacked" style="color: var(--accent-blue);"></i> Control de Kardex (Fibra y Cable)</h2>
-                <a href="dashboard.html" class="btn btn-back"><i class="fas fa-arrow-left"></i> Volver al Menú</a>
+            <div class="panel-header">
+                <h3 class="panel-title">
+                    <i class="fas fa-sliders-h"></i>
+                    Gestión de Tarea en Kardex
+                </h3>
             </div>
 
             <div class="email-form">
                 <!-- Combobox de Kardex Disponibles -->
-                <div class="form-group" style="min-width: 250px;">
+                <div class="form-group">
                     <label for="cmbKardex">KARDEX DISPONIBLE:</label>
                     <select id="cmbKardex" class="form-control" onchange="cargarKardexSeleccionado()">
                         <option value="">Cargando kardex...</option>
@@ -214,7 +338,7 @@
                 </div>
 
                 <!-- Combobox CABLE / FIBRA -->
-                <div class="form-group" style="min-width: 160px;">
+                <div class="form-group">
                     <label for="cmbTipoMaterial">TIPO:</label>
                     <select id="cmbTipoMaterial" class="form-control">
                         <option value="FIBRA">FIBRA</option>
@@ -229,9 +353,19 @@
             </div>
         </div>
 
-        <!-- Documento de Visualización (Formato Kardex) -->
-        <div class="paper-wrapper" id="paperContainer">
-            <div class="status-msg"><i class="fas fa-spinner fa-spin"></i> Cargando vista previa del Kardex...</div>
+        <!-- Vista previa del documento -->
+        <div class="preview-card">
+            <div class="panel-header">
+                <h3 class="panel-title">
+                    <i class="fas fa-file-alt"></i>
+                    Vista Previa del Kardex
+                </h3>
+                <span class="preview-meta-pill" id="metaKardex">Sin selección</span>
+            </div>
+
+            <div class="paper-wrapper" id="paperContainer">
+                <div class="status-msg"><i class="fas fa-spinner fa-spin"></i> Cargando vista previa del Kardex...</div>
+            </div>
         </div>
     </div>
 
@@ -264,6 +398,8 @@
                     cargarKardexSeleccionado();
                 } else {
                     cmb.innerHTML = `<option value="">No hay Kardex activos</option>`;
+                    const meta = document.getElementById('metaKardex');
+                    if (meta) meta.textContent = 'Sin Kardex activos';
                     document.getElementById('paperContainer').innerHTML = `<div class="status-msg">No se encontraron hojas de Kardex activas para este usuario.</div>`;
                 }
             })
@@ -276,6 +412,8 @@
         function cargarKardexSeleccionado() {
             const paper = document.getElementById('paperContainer');
             const kardexSel = document.getElementById('cmbKardex').value;
+            const meta = document.getElementById('metaKardex');
+            if (meta) meta.textContent = kardexSel || 'Sin selección';
 
             if (!kardexSel) return;
 
@@ -295,12 +433,12 @@
                 if (data.status === 'success') {
                     renderizarKardex(data.items);
                 } else {
-                    paper.innerHTML = `<div class="status-msg" style="color: #ef4444;"><i class="fas fa-exclamation-circle"></i> ${data.message}</div>`;
+                    paper.innerHTML = `<div class="status-msg" style="color: #dc2626;"><i class="fas fa-exclamation-circle"></i> ${data.message}</div>`;
                 }
             })
             .catch(err => {
                 console.error(err);
-                paper.innerHTML = `<div class="status-msg" style="color: #ef4444;"><i class="fas fa-exclamation-circle"></i> Error al conectar con el servidor.</div>`;
+                paper.innerHTML = `<div class="status-msg" style="color: #dc2626;"><i class="fas fa-exclamation-circle"></i> Error al conectar con el servidor.</div>`;
             });
         }
 
