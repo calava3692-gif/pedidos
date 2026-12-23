@@ -22,6 +22,8 @@
     <title>Panel de Administración</title>
     <!-- FontAwesome para los íconos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- html2canvas para generar la captura de pantalla del panel de turnos -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         :root {
             --primary-color: #2c3e50;
@@ -321,12 +323,49 @@
         .turnos-panel-header {
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            align-items: flex-start;
             flex-wrap: wrap;
-            gap: 14px;
+            gap: 16px;
             padding-bottom: 16px;
             margin-bottom: 18px;
             border-bottom: 1px solid var(--border-color);
+        }
+
+        .turnos-header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .turnos-nav-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .turnos-nav-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--text-dark);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .turnos-nav-btn:hover:not(:disabled) {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #fff;
+        }
+
+        .turnos-nav-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
         }
 
         .turnos-panel-title {
@@ -349,6 +388,13 @@
             color: var(--muted-text);
         }
 
+        .turnos-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
         .standby-box {
             background-color: var(--standby-bg);
             border: 1px solid var(--standby-border);
@@ -362,6 +408,7 @@
         }
 
         .standby-box span {
+            display: block;
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 0.6px;
@@ -370,6 +417,37 @@
 
         .standby-box strong {
             font-size: 15px;
+        }
+
+        .btn-notificar-wa {
+            background-color: #25d366;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-notificar-wa:hover:not(:disabled) {
+            background-color: #1ebe5d;
+            transform: translateY(-1px);
+        }
+
+        .btn-notificar-wa:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .notificar-feedback {
+            font-size: 12px;
+            color: var(--muted-text);
+            text-align: right;
         }
 
         .turnos-columns {
@@ -541,24 +619,41 @@
                 </div>
             </div>
 
-            <!-- Cuadrillas y Stand By de la Semana más Cercana (pestaña Turnos, fila 20) -->
-            <section class="turnos-panel" aria-label="Cuadrillas y Stand by de la semana">
+            <!-- Cuadrillas y Stand By de la Semana (pestaña Turnos, fila 20) -->
+            <section class="turnos-panel" id="turnosCaptureArea" aria-label="Cuadrillas y Stand by de la semana">
                 <div class="turnos-panel-header">
-                    <div>
-                        <h3 class="turnos-panel-title">
-                            <i class="fas fa-calendar-check"></i>
-                            Cuadrillas y Stand By — Semana más cercana
-                        </h3>
-                        <p class="turnos-panel-subtitle" id="turnosSemanaLabel">
-                            <i class="fas fa-spinner fa-spin"></i> Consultando pestaña Turnos...
-                        </p>
-                    </div>
-                    <div class="standby-box">
-                        <i class="fas fa-headset"></i>
-                        <div>
-                            <span>Stand by (Fila 20)</span>
-                            <strong id="standbyValor">--</strong>
+                    <div class="turnos-header-left">
+                        <div class="turnos-nav-group">
+                            <button type="button" class="turnos-nav-btn" id="btnSemanaAnterior" onclick="cambiarSemanaTurnos(-1)" title="Semana anterior" disabled>
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button type="button" class="turnos-nav-btn" id="btnSemanaSiguiente" onclick="cambiarSemanaTurnos(1)" title="Semana siguiente" disabled>
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
                         </div>
+                        <div>
+                            <h3 class="turnos-panel-title">
+                                <i class="fas fa-calendar-check"></i>
+                                <span id="turnosSemanaTitulo">Cargando semana...</span>
+                            </h3>
+                            <p class="turnos-panel-subtitle" id="turnosSemanaLabel">
+                                <i class="fas fa-spinner fa-spin"></i> Consultando pestaña Turnos...
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="turnos-actions">
+                        <div class="standby-box">
+                            <i class="fas fa-headset"></i>
+                            <div>
+                                <span>Stand by (Fila 20)</span>
+                                <strong id="standbyValor">--</strong>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-notificar-wa" id="btnNotificarTurnos" onclick="notificarTurnosWhatsApp()">
+                            <i class="fab fa-whatsapp"></i> Notificar
+                        </button>
+                        <span class="notificar-feedback" id="notificarFeedback"></span>
                     </div>
                 </div>
 
@@ -582,6 +677,9 @@
 
     <script>
         const scriptURL = 'https://script.google.com/macros/s/AKfycbxJmtoTOULHHnbKTJDSk2cSwZtQRur-_fwH8jGVRbutl_qlP4ZtRjguIujsYNtnv-YVmw/exec';
+
+        let semanasTurnosCache = [];
+        let indiceSemanaActual = 0;
 
         // Función para desplegar los submenús
         function toggleSubmenu(element) {
@@ -724,7 +822,47 @@
             });
         }
 
+        function renderizarSemanaTurnos(index) {
+            const tituloEl = document.getElementById('turnosSemanaTitulo');
+            const semanaEl = document.getElementById('turnosSemanaLabel');
+            const standbyEl = document.getElementById('standbyValor');
+            const trabajaEl = document.getElementById('listaCuadrillasTrabaja');
+            const descansaEl = document.getElementById('listaCuadrillasDescansa');
+            const btnPrev = document.getElementById('btnSemanaAnterior');
+            const btnNext = document.getElementById('btnSemanaSiguiente');
+            const feedbackEl = document.getElementById('notificarFeedback');
+
+            if (!semanasTurnosCache.length) return;
+
+            indiceSemanaActual = Math.max(0, Math.min(index, semanasTurnosCache.length - 1));
+            const item = semanasTurnosCache[indiceSemanaActual];
+
+            tituloEl.innerText = item.semanaTexto || 'Semana';
+            semanaEl.innerText = `Turnos / Fila 20 · Semana ${indiceSemanaActual + 1} de ${semanasTurnosCache.length}`;
+            standbyEl.innerText = item.standBy || 'No asignado';
+            if (feedbackEl) feedbackEl.innerText = '';
+
+            const trabaja = Array.isArray(item.trabajando) ? item.trabajando : [];
+            const descansa = Array.isArray(item.descansando) ? item.descansando : [];
+
+            trabajaEl.innerHTML = trabaja.length
+                ? trabaja.map(c => `<span class="chip-cuadrilla chip-trabaja">${c}</span>`).join('')
+                : '<span class="turnos-empty">Sin cuadrillas en T</span>';
+
+            descansaEl.innerHTML = descansa.length
+                ? descansa.map(c => `<span class="chip-cuadrilla chip-descansa">${c}</span>`).join('')
+                : '<span class="turnos-empty">Sin cuadrillas en D</span>';
+
+            btnPrev.disabled = indiceSemanaActual <= 0;
+            btnNext.disabled = indiceSemanaActual >= semanasTurnosCache.length - 1;
+        }
+
+        function cambiarSemanaTurnos(delta) {
+            renderizarSemanaTurnos(indiceSemanaActual + delta);
+        }
+
         function obtenerTurnosSemanaCercana() {
+            const tituloEl = document.getElementById('turnosSemanaTitulo');
             const semanaEl = document.getElementById('turnosSemanaLabel');
             const standbyEl = document.getElementById('standbyValor');
             const trabajaEl = document.getElementById('listaCuadrillasTrabaja');
@@ -738,6 +876,7 @@
             .then(res => res.json())
             .then(data => {
                 if (data.status !== 'success') {
+                    tituloEl.innerText = 'Turnos no disponibles';
                     semanaEl.innerText = data.message || 'No se pudieron cargar los turnos.';
                     standbyEl.innerText = '--';
                     trabajaEl.innerHTML = '<span class="turnos-empty">Sin datos</span>';
@@ -745,27 +884,78 @@
                     return;
                 }
 
-                semanaEl.innerText = `Semana: ${data.semana || 'Más cercana'} (Fuente: Turnos / Fila 20)`;
-                standbyEl.innerText = data.standBy || 'No asignado';
-
-                const trabaja = Array.isArray(data.trabajando) ? data.trabajando : [];
-                const descansa = Array.isArray(data.descansando) ? data.descansando : [];
-
-                trabajaEl.innerHTML = trabaja.length
-                    ? trabaja.map(c => `<span class="chip-cuadrilla chip-trabaja">${c}</span>`).join('')
-                    : '<span class="turnos-empty">Sin cuadrillas en T</span>';
-
-                descansaEl.innerHTML = descansa.length
-                    ? descansa.map(c => `<span class="chip-cuadrilla chip-descansa">${c}</span>`).join('')
-                    : '<span class="turnos-empty">Sin cuadrillas en D</span>';
+                if (Array.isArray(data.semanas) && data.semanas.length) {
+                    semanasTurnosCache = data.semanas;
+                    renderizarSemanaTurnos(Number(data.indiceActual) || 0);
+                } else {
+                    semanasTurnosCache = [{
+                        semanaTexto: data.semana || 'Semana más cercana',
+                        standBy: data.standBy || 'No asignado',
+                        trabajando: data.trabajando || [],
+                        descansando: data.descansando || []
+                    }];
+                    renderizarSemanaTurnos(0);
+                }
             })
             .catch(err => {
                 console.error('Error al obtener turnos de la semana:', err);
+                tituloEl.innerText = 'Error de conexión';
                 semanaEl.innerText = 'Error al consultar la pestaña Turnos.';
                 standbyEl.innerText = '--';
                 trabajaEl.innerHTML = '<span class="turnos-empty">Sin datos</span>';
                 descansaEl.innerHTML = '<span class="turnos-empty">Sin datos</span>';
             });
+        }
+
+        async function notificarTurnosWhatsApp() {
+            const area = document.getElementById('turnosCaptureArea');
+            const btn = document.getElementById('btnNotificarTurnos');
+            const feedback = document.getElementById('notificarFeedback');
+            const item = semanasTurnosCache[indiceSemanaActual] || {};
+
+            btn.disabled = true;
+            feedback.innerText = 'Generando captura...';
+
+            try {
+                const bgColor = getComputedStyle(document.body).getPropertyValue('--card-bg').trim() || '#ffffff';
+                const canvas = await html2canvas(area, {
+                    backgroundColor: bgColor,
+                    scale: 2,
+                    ignoreElements: (el) => el.id === 'btnNotificarTurnos' || el.id === 'notificarFeedback' || el.classList.contains('turnos-nav-group')
+                });
+
+                const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+                let copiado = false;
+
+                if (navigator.clipboard && window.ClipboardItem && blob) {
+                    try {
+                        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                        copiado = true;
+                    } catch (_) {
+                        copiado = false;
+                    }
+                }
+
+                const urlImg = canvas.toDataURL('image/png');
+                const link = document.createElement('a');
+                const nombreArchivo = `standby_${(item.semanaTexto || 'semana').replace(/[^a-zA-Z0-9]+/g, '_')}.png`;
+                link.href = urlImg;
+                link.download = nombreArchivo;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+
+                feedback.innerText = copiado
+                    ? 'Captura copiada y descargada. Pégala en el grupo de WhatsApp.'
+                    : 'Captura descargada. Adjúntala en el grupo de WhatsApp.';
+
+                window.open('https://web.whatsapp.com/', '_blank', 'noopener');
+            } catch (err) {
+                console.error('Error al capturar turnos:', err);
+                feedback.innerText = 'No se pudo generar la captura.';
+            } finally {
+                btn.disabled = false;
+            }
         }
     </script>
 </body>
