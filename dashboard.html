@@ -825,12 +825,35 @@
         function renderizarSemanaTurnos(index) {
             const tituloEl = document.getElementById('turnosSemanaTitulo');
             const semanaEl = document.getElementById('turnosSemanaLabel');
-            const standbyEl = document.getElementById('standbyValor');
+            const standbyEl.innerText = formatearStandByDisplay(item);
             const trabajaEl = document.getElementById('listaCuadrillasTrabaja');
             const descansaEl = document.getElementById('listaCuadrillasDescansa');
             const btnPrev = document.getElementById('btnSemanaAnterior');
             const btnNext = document.getElementById('btnSemanaSiguiente');
             const feedbackEl = document.getElementById('notificarFeedback');
+            const CUADRILLAS_TURNO_MAP = {
+                '1': 'STO PROV CAR IEC 01',
+                '2': 'STO PROV CAR INL 01',
+                '3': 'STO PROV CAR INL 02',
+                '4': 'STO PROV CON INL 01',
+                '5': 'STO PROV STO IEC 01',
+                '6': 'STO PROV STO IEC 02',
+                '7': 'STO PROV STO IEC 03',
+                '8': 'STO PROV STO IEC 04',
+                '9': 'STO PROV STO INL 01',
+                '10': 'STO PROV STO INL 02',
+                '11': 'STO PROV STO INL 03',
+                '12': 'STO PROV STO INL 04',
+                '13': 'STO PROV STO INL 05'
+            };
+
+        function formatearStandByDisplay(item) {
+            const raw = String(item.standBy || '').trim();
+            if (/^\d+$/.test(raw) && CUADRILLAS_TURNO_MAP[raw]) {
+                return CUADRILLAS_TURNO_MAP[raw];
+            }
+            return raw || 'No asignado';
+        }
 
             if (!semanasTurnosCache.length) return;
 
