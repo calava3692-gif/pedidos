@@ -646,7 +646,7 @@
                         <div class="standby-box">
                             <i class="fas fa-headset"></i>
                             <div>
-                                <span>Stand by (Fila 20)</span>
+                                <span>Cuadrilla Stand by</span>
                                 <strong id="standbyValor">--</strong>
                             </div>
                         </div>
@@ -659,13 +659,13 @@
 
                 <div class="turnos-columns">
                     <div class="turnos-column">
-                        <h4 class="label-trabaja"><i class="fas fa-briefcase"></i> Trabajando (T)</h4>
+                        <h4 class="label-trabaja"><i class="fas fa-briefcase"></i> Trabajan</h4>
                         <div class="cuadrillas-chips" id="listaCuadrillasTrabaja">
                             <span class="turnos-empty">Cargando...</span>
                         </div>
                     </div>
                     <div class="turnos-column">
-                        <h4 class="label-descansa"><i class="fas fa-bed"></i> Descansando (D)</h4>
+                        <h4 class="label-descansa"><i class="fas fa-bed"></i> Descansan</h4>
                         <div class="cuadrillas-chips" id="listaCuadrillasDescansa">
                             <span class="turnos-empty">Cargando...</span>
                         </div>
@@ -861,7 +861,7 @@
             const item = semanasTurnosCache[indiceSemanaActual];
 
             tituloEl.innerText = item.semanaTexto || 'Semana';
-            semanaEl.innerText = `Turnos / Fila 20 · Semana ${indiceSemanaActual + 1} de ${semanasTurnosCache.length}`;
+            semanaEl.innerText = `Turnos · Semana ${indiceSemanaActual + 1} de ${semanasTurnosCache.length}`;
             standbyEl.innerText = item.standBy || 'No asignado';
             if (feedbackEl) feedbackEl.innerText = '';
 
