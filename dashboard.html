@@ -838,7 +838,7 @@
             const item = semanasTurnosCache[indiceSemanaActual];
 
             tituloEl.innerText = item.semanaTexto || 'Semana';
-            semanaEl.innerText = `Turnos / Fila 20 · Semana ${indiceSemanaActual + 1} de ${semanasTurnosCache.length}`;
+            semanaEl.innerText = `Turno / · Semana ${indiceSemanaActual + 1} de ${semanasTurnosCache.length}`;
             standbyEl.innerText = item.standBy || 'No asignado';
             if (feedbackEl) feedbackEl.innerText = '';
 
