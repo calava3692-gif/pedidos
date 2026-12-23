@@ -907,56 +907,78 @@
             });
         }
 
-        async function notificarTurnosWhatsApp() {
-            const area = document.getElementById('turnosCaptureArea');
-            const btn = document.getElementById('btnNotificarTurnos');
-            const feedback = document.getElementById('notificarFeedback');
-            const item = semanasTurnosCache[indiceSemanaActual] || {};
+        function construirLeyendaTurno(item) {
+    const semana = item.semanaTexto || 'Semana';
+    const standby = item.standBy || 'No asignado';
+    const trabaja = Array.isArray(item.trabajando) && item.trabajando.length
+        ? item.trabajando.map(c => `• ${c}`).join('\n')
+        : '• Sin cuadrillas en T';
+    const descansa = Array.isArray(item.descansando) && item.descansando.length
+        ? item.descansando.map(c => `• ${c}`).join('\n')
+        : '• Sin cuadrillas en D';
 
-            btn.disabled = true;
-            feedback.innerText = 'Generando captura...';
+    return [
+        `📅 *TURNO Y STAND BY — ${semana}*`,
+        `🎧 *Stand by (Fila 20):* ${standby}`,
+        ``,
+        `💼 *Trabajando (T):*`,
+        trabaja,
+        ``,
+        `🛌 *Descansando (D):*`,
+        descansa
+    ].join('\n');
+}
 
-            try {
-                const bgColor = getComputedStyle(document.body).getPropertyValue('--card-bg').trim() || '#ffffff';
-                const canvas = await html2canvas(area, {
-                    backgroundColor: bgColor,
-                    scale: 2,
-                    ignoreElements: (el) => el.id === 'btnNotificarTurnos' || el.id === 'notificarFeedback' || el.classList.contains('turnos-nav-group')
-                });
+async function notificarTurnosWhatsApp() {
+    const area = document.getElementById('turnosCaptureArea');
+    const btn = document.getElementById('btnNotificarTurnos');
+    const feedback = document.getElementById('notificarFeedback');
+    const item = semanasTurnosCache[indiceSemanaActual] || {};
 
-                const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-                let copiado = false;
+    btn.disabled = true;
+    feedback.innerText = 'Capturando y enviando a WhatsApp...';
 
-                if (navigator.clipboard && window.ClipboardItem && blob) {
-                    try {
-                        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-                        copiado = true;
-                    } catch (_) {
-                        copiado = false;
-                    }
-                }
+    try {
+        const bgColor = getComputedStyle(document.body).getPropertyValue('--card-bg').trim() || '#ffffff';
+        const canvas = await html2canvas(area, {
+            backgroundColor: bgColor,
+            scale: 2,
+            ignoreElements: (el) =>
+                el.id === 'btnNotificarTurnos' ||
+                el.id === 'notificarFeedback' ||
+                el.classList.contains('turnos-nav-group')
+        });
 
-                const urlImg = canvas.toDataURL('image/png');
-                const link = document.createElement('a');
-                const nombreArchivo = `standby_${(item.semanaTexto || 'semana').replace(/[^a-zA-Z0-9]+/g, '_')}.png`;
-                link.href = urlImg;
-                link.download = nombreArchivo;
-                document.body.appendChild(link);
-                link.click();
-                link.remove();
+        const dataUrl = canvas.toDataURL('image/png');
+        const nombreArchivo = `standby_${(item.semanaTexto || 'semana').replace(/[^a-zA-Z0-9]+/g, '_')}.png`;
+        const caption = construirLeyendaTurno(item);
 
-                feedback.innerText = copiado
-                    ? 'Captura copiada y descargada. Pégala en el grupo de WhatsApp.'
-                    : 'Captura descargada. Adjúntala en el grupo de WhatsApp.';
+        const res = await fetch(scriptURL, {
+            method: 'POST',
+            body: JSON.stringify({
+                action: 'enviarTurnosWhatsAppGreenApi',
+                imageBase64: dataUrl,
+                fileName: nombreArchivo,
+                caption: caption
+            }),
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+        });
 
-                window.open('https://web.whatsapp.com/', '_blank', 'noopener');
-            } catch (err) {
-                console.error('Error al capturar turnos:', err);
-                feedback.innerText = 'No se pudo generar la captura.';
-            } finally {
-                btn.disabled = false;
-            }
+        const data = await res.json();
+
+        if (data.status === 'success') {
+            feedback.innerText = 'Enviado al grupo de WhatsApp con su leyenda.';
+        } else {
+            throw new Error(data.message || 'Respuesta no exitosa de Green API');
         }
+    } catch (err) {
+        console.error('Error al enviar por Green API:', err);
+        feedback.innerText = 'Error al enviar; revisa consola o implementación.';
+    } finally {
+        btn.disabled = false;
+    }
+}
+
     </script>
 </body>
 </html>
