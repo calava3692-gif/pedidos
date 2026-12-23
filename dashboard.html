@@ -646,7 +646,7 @@
                         <div class="standby-box">
                             <i class="fas fa-headset"></i>
                             <div>
-                                <span>Cuadrilla Stand by</span>
+                                <span>Stand by (Fila 20)</span>
                                 <strong id="standbyValor">--</strong>
                             </div>
                         </div>
@@ -659,13 +659,13 @@
 
                 <div class="turnos-columns">
                     <div class="turnos-column">
-                        <h4 class="label-trabaja"><i class="fas fa-briefcase"></i> Trabajan</h4>
+                        <h4 class="label-trabaja"><i class="fas fa-briefcase"></i> Trabajando (T)</h4>
                         <div class="cuadrillas-chips" id="listaCuadrillasTrabaja">
                             <span class="turnos-empty">Cargando...</span>
                         </div>
                     </div>
                     <div class="turnos-column">
-                        <h4 class="label-descansa"><i class="fas fa-bed"></i> Descansan</h4>
+                        <h4 class="label-descansa"><i class="fas fa-bed"></i> Descansando (D)</h4>
                         <div class="cuadrillas-chips" id="listaCuadrillasDescansa">
                             <span class="turnos-empty">Cargando...</span>
                         </div>
@@ -825,35 +825,12 @@
         function renderizarSemanaTurnos(index) {
             const tituloEl = document.getElementById('turnosSemanaTitulo');
             const semanaEl = document.getElementById('turnosSemanaLabel');
-            const standbyEl.innerText = formatearStandByDisplay(item);
+            const standbyEl = document.getElementById('standbyValor');
             const trabajaEl = document.getElementById('listaCuadrillasTrabaja');
             const descansaEl = document.getElementById('listaCuadrillasDescansa');
             const btnPrev = document.getElementById('btnSemanaAnterior');
             const btnNext = document.getElementById('btnSemanaSiguiente');
             const feedbackEl = document.getElementById('notificarFeedback');
-            const CUADRILLAS_TURNO_MAP = {
-                '1': 'STO PROV CAR IEC 01',
-                '2': 'STO PROV CAR INL 01',
-                '3': 'STO PROV CAR INL 02',
-                '4': 'STO PROV CON INL 01',
-                '5': 'STO PROV STO IEC 01',
-                '6': 'STO PROV STO IEC 02',
-                '7': 'STO PROV STO IEC 03',
-                '8': 'STO PROV STO IEC 04',
-                '9': 'STO PROV STO INL 01',
-                '10': 'STO PROV STO INL 02',
-                '11': 'STO PROV STO INL 03',
-                '12': 'STO PROV STO INL 04',
-                '13': 'STO PROV STO INL 05'
-            };
-
-        function formatearStandByDisplay(item) {
-            const raw = String(item.standBy || '').trim();
-            if (/^\d+$/.test(raw) && CUADRILLAS_TURNO_MAP[raw]) {
-                return CUADRILLAS_TURNO_MAP[raw];
-            }
-            return raw || 'No asignado';
-        }
 
             if (!semanasTurnosCache.length) return;
 
@@ -861,7 +838,7 @@
             const item = semanasTurnosCache[indiceSemanaActual];
 
             tituloEl.innerText = item.semanaTexto || 'Semana';
-            semanaEl.innerText = `Turnos · Semana ${indiceSemanaActual + 1} de ${semanasTurnosCache.length}`;
+            semanaEl.innerText = `Turnos / Fila 20 · Semana ${indiceSemanaActual + 1} de ${semanasTurnosCache.length}`;
             standbyEl.innerText = item.standBy || 'No asignado';
             if (feedbackEl) feedbackEl.innerText = '';
 
