@@ -33,6 +33,17 @@
             --submenu-bg: #233140;
             --card-bg: #ffffff;
             --topbar-bg: #ffffff;
+            --border-color: #e6eaee;
+            --muted-text: #7f8c8d;
+            --chip-t-bg: #eafaf1;
+            --chip-t-text: #1e8449;
+            --chip-t-border: #a9dfbf;
+            --chip-d-bg: #f4f6f8;
+            --chip-d-text: #566573;
+            --chip-d-border: #d5dbdb;
+            --standby-bg: #ebf5fb;
+            --standby-border: #aed6f1;
+            --standby-text: #1f618d;
         }
 
         [data-theme="dark"] {
@@ -45,6 +56,17 @@
             --submenu-bg: #0d1117;
             --card-bg: #1e262c;
             --topbar-bg: #1a252f;
+            --border-color: #2d3842;
+            --muted-text: #95a5a6;
+            --chip-t-bg: rgba(46, 204, 113, 0.14);
+            --chip-t-text: #58d68d;
+            --chip-t-border: rgba(46, 204, 113, 0.35);
+            --chip-d-bg: rgba(149, 165, 166, 0.12);
+            --chip-d-text: #bdc3c7;
+            --chip-d-border: rgba(149, 165, 166, 0.25);
+            --standby-bg: rgba(52, 152, 219, 0.16);
+            --standby-border: rgba(52, 152, 219, 0.45);
+            --standby-text: #7fb3d5;
         }
 
         body {
@@ -67,6 +89,7 @@
             display: flex;
             flex-direction: column;
             transition: all 0.3s ease;
+            flex-shrink: 0;
         }
 
         .sidebar-header {
@@ -169,6 +192,7 @@
             flex-grow: 1;
             display: flex;
             flex-direction: column;
+            min-width: 0;
         }
 
         /* Barra Superior (Topbar) */
@@ -234,7 +258,7 @@
 
         .user-role {
             font-size: 12px;
-            color: #7f8c8d;
+            color: var(--muted-text);
         }
 
         /* Área de Contenido */
@@ -272,7 +296,7 @@
 
         .card-info h4 {
             margin: 0 0 5px 0;
-            color: #7f8c8d;
+            color: var(--muted-text);
             font-size: 14px;
         }
 
@@ -281,6 +305,124 @@
             font-size: 24px;
             font-weight: bold;
             color: var(--text-dark);
+        }
+
+        /* Widget Turnos y Stand By */
+        .turnos-panel {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 22px 24px;
+            margin-top: 24px;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .turnos-panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding-bottom: 16px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .turnos-panel-title {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .turnos-panel-title i {
+            color: var(--accent-color);
+        }
+
+        .turnos-panel-subtitle {
+            margin: 4px 0 0 0;
+            font-size: 13px;
+            color: var(--muted-text);
+        }
+
+        .standby-box {
+            background-color: var(--standby-bg);
+            border: 1px solid var(--standby-border);
+            color: var(--standby-text);
+            padding: 10px 16px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .standby-box span {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+        }
+
+        .standby-box strong {
+            font-size: 15px;
+        }
+
+        .turnos-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .turnos-column h4 {
+            margin: 0 0 12px 0;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .label-trabaja {
+            color: var(--chip-t-text);
+        }
+
+        .label-descansa {
+            color: var(--muted-text);
+        }
+
+        .cuadrillas-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chip-cuadrilla {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            border: 1px solid transparent;
+        }
+
+        .chip-trabaja {
+            background-color: var(--chip-t-bg);
+            color: var(--chip-t-text);
+            border-color: var(--chip-t-border);
+        }
+
+        .chip-descansa {
+            background-color: var(--chip-d-bg);
+            color: var(--chip-d-text);
+            border-color: var(--chip-d-border);
+        }
+
+        .turnos-empty {
+            font-size: 13px;
+            color: var(--muted-text);
         }
     </style>
 </head>
@@ -374,7 +516,7 @@
             <h3>Resumen del Sistema</h3>
             <p>Bienvenido al sistema. Selecciona un módulo en el menú lateral para comenzar.</p>
 
-            <!-- Tarjetas de Resumen -->
+            <!-- Tarjetas de Resumen (Alertas) -->
             <div class="dashboard-cards">
                 <div class="card">
                     <div class="card-icon"><i class="fas fa-file-invoice"></i></div>
@@ -398,6 +540,43 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Cuadrillas y Stand By de la Semana más Cercana (pestaña Turnos, fila 20) -->
+            <section class="turnos-panel" aria-label="Cuadrillas y Stand by de la semana">
+                <div class="turnos-panel-header">
+                    <div>
+                        <h3 class="turnos-panel-title">
+                            <i class="fas fa-calendar-check"></i>
+                            Cuadrillas y Stand By — Semana más cercana
+                        </h3>
+                        <p class="turnos-panel-subtitle" id="turnosSemanaLabel">
+                            <i class="fas fa-spinner fa-spin"></i> Consultando pestaña Turnos...
+                        </p>
+                    </div>
+                    <div class="standby-box">
+                        <i class="fas fa-headset"></i>
+                        <div>
+                            <span>Stand by (Fila 20)</span>
+                            <strong id="standbyValor">--</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="turnos-columns">
+                    <div class="turnos-column">
+                        <h4 class="label-trabaja"><i class="fas fa-briefcase"></i> Trabajando (T)</h4>
+                        <div class="cuadrillas-chips" id="listaCuadrillasTrabaja">
+                            <span class="turnos-empty">Cargando...</span>
+                        </div>
+                    </div>
+                    <div class="turnos-column">
+                        <h4 class="label-descansa"><i class="fas fa-bed"></i> Descansando (D)</h4>
+                        <div class="cuadrillas-chips" id="listaCuadrillasDescansa">
+                            <span class="turnos-empty">Cargando...</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </div>
     </main>
 
@@ -471,6 +650,7 @@
                 obtenerPedidosPendientes(usuarioLogueado);
                 obtenerConteoKardex();
                 obtenerConteoRetazos();
+                obtenerTurnosSemanaCercana();
             }
         });
 
@@ -541,6 +721,50 @@
             .catch(err => {
                 console.error('Error al obtener conteo de retazos:', err);
                 countElement.innerText = '0';
+            });
+        }
+
+        function obtenerTurnosSemanaCercana() {
+            const semanaEl = document.getElementById('turnosSemanaLabel');
+            const standbyEl = document.getElementById('standbyValor');
+            const trabajaEl = document.getElementById('listaCuadrillasTrabaja');
+            const descansaEl = document.getElementById('listaCuadrillasDescansa');
+
+            fetch(scriptURL, {
+                method: 'POST',
+                body: JSON.stringify({ action: 'getTurnosSemanaCercana' }),
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status !== 'success') {
+                    semanaEl.innerText = data.message || 'No se pudieron cargar los turnos.';
+                    standbyEl.innerText = '--';
+                    trabajaEl.innerHTML = '<span class="turnos-empty">Sin datos</span>';
+                    descansaEl.innerHTML = '<span class="turnos-empty">Sin datos</span>';
+                    return;
+                }
+
+                semanaEl.innerText = `Semana: ${data.semana || 'Más cercana'} (Fuente: Turnos / Fila 20)`;
+                standbyEl.innerText = data.standBy || 'No asignado';
+
+                const trabaja = Array.isArray(data.trabajando) ? data.trabajando : [];
+                const descansa = Array.isArray(data.descansando) ? data.descansando : [];
+
+                trabajaEl.innerHTML = trabaja.length
+                    ? trabaja.map(c => `<span class="chip-cuadrilla chip-trabaja">${c}</span>`).join('')
+                    : '<span class="turnos-empty">Sin cuadrillas en T</span>';
+
+                descansaEl.innerHTML = descansa.length
+                    ? descansa.map(c => `<span class="chip-cuadrilla chip-descansa">${c}</span>`).join('')
+                    : '<span class="turnos-empty">Sin cuadrillas en D</span>';
+            })
+            .catch(err => {
+                console.error('Error al obtener turnos de la semana:', err);
+                semanaEl.innerText = 'Error al consultar la pestaña Turnos.';
+                standbyEl.innerText = '--';
+                trabajaEl.innerHTML = '<span class="turnos-empty">Sin datos</span>';
+                descansaEl.innerHTML = '<span class="turnos-empty">Sin datos</span>';
             });
         }
     </script>
